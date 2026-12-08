@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXA Playground — try NEXA in your browser</title>
+<meta name="description" content="Try NEXA in your browser: type NEXA code, press Run, and see the output instantly. No install needed.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f6f7f9;
+    --border: #e3e6ea;
+    --text: #1a1d21;
+    --muted: #5b6470;
+    --accent: #0a84ff;
+    --code-bg: #17171a;
+    --code-text: #f2f2f5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* --- Header --- */
+  .top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    color: var(--text);
+  }
+  .brand:hover { text-decoration: none; }
+  .top-title { color: var(--muted); font-size: 15px; }
+  .back { margin-left: auto; font-size: 14px; }
+
+  /* --- Main --- */
+  main { max-width: 960px; margin: 0 auto; padding: 32px 24px 48px; }
+  h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.01em; }
+  h2 { margin: 24px 0 8px; font-size: 18px; }
+
+  .notice {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 0 0 20px;
+    font-size: 15px;
+    color: var(--text);
+  }
+  .notice .muted { color: var(--muted); }
+
+  /* --- Controls --- */
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .controls label { font-size: 14px; color: var(--muted); }
+  select {
+    margin-left: 6px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+  }
+  .btn-run {
+    padding: 9px 22px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-run:hover { background: #0070dd; }
+  .btn-run:disabled { opacity: 0.6; cursor: default; }
+  .btn-ghost {
+    padding: 9px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .btn-ghost:hover { border-color: var(--accent); }
+  .hint { font-size: 13px; color: var(--muted); }
+
+  /* --- Editor --- */
+  #editor {
+    display: block;
+    width: 100%;
+    min-height: 340px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 14.5px;
+    line-height: 1.7;
+    tab-size: 4;
+    resize: vertical;
+  }
+  #editor:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+
+  /* --- Output --- */
+  #output {
+    margin: 0;
+    min-height: 120px;
+    padding: 16px 18px;
+    border-radius: 10px;
+    background: var(--code-bg);
+    color: var(--code-text);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 14.5px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-x: auto;
+  }
+  #output:empty::before { content: "Output appears here after you press Run."; color: #8a8a93; }
+  .error {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #fdecea;
+    border: 1px solid #f5c6c2;
+    color: #a11d1d;
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+
+  .footnote { margin-top: 24px; font-size: 14px; color: var(--muted); }
+  .footnote code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  @media (max-width: 640px) {
+    h1 { font-size: 24px; }
+    main { padding: 24px 16px 36px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">NEXA</a>
+  <span class="top-title">Playground</span>
+  <a class="back" href="index.html">&larr; Back to NEXA</a>
+</header>
+
+<main>
+  <h1>Try NEXA in your browser</h1>
+  <p class="notice">Browser demo interpreter &mdash; try NEXA instantly, no install.
+    For the real native compiler, <a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.1.0">download NEXA v1.1.0</a>.
+    <span class="muted">You can also run the real compiler in your browser with
+    <a href="https://colab.research.google.com/github/NEXA-New-Language/nexa-demo/blob/main/try-nexa.ipynb">Try NEXA in Colab</a>.</span></p>
+
+  <div class="controls">
+    <label>Sample
+      <select id="sample">
+        <option value="hello">Hello &mdash; first taste</option>
+        <option value="fibonacci">Fibonacci &mdash; recursion</option>
+        <option value="arrays">Arrays &mdash; sum &amp; bubble sort</option>
+        <option value="structs">Structs &mdash; points &amp; distance</option>
+        <option value="combined">Combined &mdash; overloading &amp; structs</option>
+      </select>
+    </label>
+    <button id="run" class="btn-run">Run</button>
+    <button id="clear" class="btn-ghost">Clear output</button>
+    <span class="hint">Ctrl+Enter also runs.</span>
+  </div>
+
+  <textarea id="editor" spellcheck="false" wrap="off" aria-label="NEXA code"></textarea>
+
+  <h2>Output</h2>
+  <pre id="output" aria-live="polite"></pre>
+  <div id="run-error" class="error" hidden></div>
+
+  <p class="footnote">This playground runs a small JavaScript interpreter for a subset of
+    NEXA v1.1 &mdash; it is a demo, not the real compiler, so it is slower
+    (Fibonacci takes a few seconds) and it does not support <code>import</code>
+    or UI programs (<code>app {...}</code>). It does support variables,
+    actions, overloading, arrays, structs, <code>if</code> / <code>while</code> /
+    <code>repeat</code>, <code>print</code>, <code>len</code> and
+    <code>assert</code>. The sample programs are the same ones as in the
+    <a href="https://github.com/NEXA-New-Language/nexa-demo">nexa-demo</a>
+    repository, and their outputs match the real compiler.</p>
+</main>
+
+<footer>
+  <p><a href="https://github.com/NEXA-New-Language">NEXA-New-Language</a> on GitHub &middot; NEXA is released under the <a href="https://github.com/NEXA-New-Language/nexa/blob/main/LICENSE">MIT license</a>.</p>
+</footer>
+
+<script src="playground.js"></script>
+</body>
+</html>
