@@ -1,5 +1,5 @@
 /* ============================================================================
-   NEXA Playground — a small JavaScript interpreter for a subset of NEXA v1.1.
+   NEXA Playground — a small JavaScript interpreter for a subset of NEXA.
    Runs entirely in the browser. No dependencies, no build step.
 
    This is a DEMO interpreter, not the real NEXA compiler. It implements the
@@ -8,10 +8,10 @@
    instantly. It does NOT support import or UI programs (app {...}) — those
    need the real native compiler: https://github.com/NEXA-New-Language/nexa
 
-   Grammar followed: ~/workspace/nexa-grammar/docs/grammar_ja.md (v1.1).
+   Grammar followed: ~/workspace/nexa-grammar/docs/grammar_ja.md (v1.5).
    Precedence: or=1, and=2, ==/!= =3, less/greater=4, plus/minus=5, mul/div/mod=6.
    Behaviour matched to the real compiler where it is observable:
-   whole-valued floats print without a decimal point (4, not 4.0),
+   whole-valued floats print with a decimal point (4.0, since v1.2),
    integer division truncates toward zero, division by zero yields 0.
 
    Values: Int is a plain JS number; Float is a boxed {__nexa_float, v}
@@ -603,7 +603,7 @@ function envAssign(env, name, value, line) {
 function formatValue(v, line) {
   if (v === VOID) throw new NexaError('a void value cannot be used here', line);
   if (typeof v === 'number') return String(v);
-  if (isFloat(v)) return String(v.v); // whole floats print without a decimal point, like the real compiler
+  if (isFloat(v)) { var s = String(v.v); return (s.indexOf('.') < 0 && s.indexOf('e') < 0 && s.indexOf('E') < 0) ? s + '.0' : s; } // whole floats print with a decimal point (4.0), like the real compiler since v1.2
   if (typeof v === 'string') return v;
   if (typeof v === 'boolean') return v ? 'true' : 'false';
   if (Array.isArray(v)) throw new NexaError('cannot print a whole array — print its elements instead', line);
