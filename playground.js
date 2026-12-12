@@ -8,7 +8,7 @@
    instantly. It does NOT support import or UI programs (app {...}) — those
    need the real native compiler: https://github.com/NEXA-New-Language/nexa
 
-   Grammar followed: ~/workspace/nexa-grammar/docs/grammar_ja.md (v1.5).
+   Grammar followed: ~/workspace/nexa-grammar/docs/grammar_ja.md (v1.6).
    Precedence: or=1, and=2, ==/!= =3, less/greater=4, plus/minus=5, mul/div/mod=6.
    Behaviour matched to the real compiler where it is observable:
    whole-valued floats print with a decimal point (4.0, since v1.2),
@@ -1115,10 +1115,10 @@ function runNexa(source) {
   }
   var found = findSpecial(program);
   if (found.importStmt) {
-    return { output: '', error: 'import is not supported in the browser demo — the playground runs a single file. To use import, download the real NEXA compiler: https://github.com/NEXA-New-Language/nexa/releases/tag/v1.1.0' };
+    return { output: '', error: 'import is not supported in the browser demo — the playground runs a single file. To use import, download the real NEXA compiler: https://github.com/NEXA-New-Language/nexa/releases/tag/v1.6.0' };
   }
   if (found.appStmt) {
-    return { output: '', error: 'UI programs (app {...}) need the real NEXA compiler — the browser demo cannot open a window. Download NEXA v1.1.0 to run UI programs: https://github.com/NEXA-New-Language/nexa/releases/tag/v1.1.0' };
+    return { output: '', error: 'UI programs (app {...}) need the real NEXA compiler — the browser demo cannot open a window. Download NEXA v1.6.0 to run UI programs: https://github.com/NEXA-New-Language/nexa/releases/tag/v1.6.0' };
   }
   var st = createState();
   var globalEnv = makeEnv(null);
