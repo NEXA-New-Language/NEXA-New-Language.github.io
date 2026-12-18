@@ -1115,10 +1115,10 @@ function runNexa(source) {
   }
   var found = findSpecial(program);
   if (found.importStmt) {
-    return { output: '', error: 'import is not supported in the browser demo — the playground runs a single file. To use import, download the real NEXA compiler: https://github.com/NEXA-New-Language/nexa/releases/tag/v1.6.0' };
+    return { output: '', error: 'import is not supported in the browser demo — the playground runs a single file. To use import, download the real NEXA compiler: https://github.com/NEXA-New-Language/nexa/releases/tag/v1.7.0' };
   }
   if (found.appStmt) {
-    return { output: '', error: 'UI programs (app {...}) need the real NEXA compiler — the browser demo cannot open a window. Download NEXA v1.6.0 to run UI programs: https://github.com/NEXA-New-Language/nexa/releases/tag/v1.6.0' };
+    return { output: '', error: 'UI programs (app {...}) need the real NEXA compiler — the browser demo cannot open a window. Download NEXA v1.7.0 to run UI programs: https://github.com/NEXA-New-Language/nexa/releases/tag/v1.7.0' };
   }
   var st = createState();
   var globalEnv = makeEnv(null);
