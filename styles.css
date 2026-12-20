@@ -2,15 +2,16 @@
 
 :root {
   --bg: #ffffff;
-  --bg-elevated: #f6f7f9;
+  --bg-elevated: #f5f8ff;
   --bg-card: #ffffff;
-  --border: #e3e6ea;
-  --text: #1a1d21;
+  --border: #e5e9f2;
+  --text: #111827;
   --muted: #5b6470;
-  --accent: #0a84ff;
-  --accent-purple: #6d28d9;
-  --accent-wash: rgba(10, 132, 255, 0.08);
-  --code-bg: #f2f4f7;
+  --accent: #0071ff;
+  --accent-purple: #7d31f8;
+  --accent-wash: rgba(0, 113, 255, 0.10);
+  --violet-wash: rgba(125, 49, 248, 0.08);
+  --code-bg: #f5f8ff;
 }
 
 * { box-sizing: border-box; }
@@ -56,9 +57,8 @@ a:hover { text-decoration: underline; }
 .brand:hover { text-decoration: none; }
 
 .brand-logo {
-  height: 28px;
-  width: auto;
-  border-radius: 6px;
+  height: 30px;
+  width: 30px;
 }
 
 .nav-links { display: flex; gap: 22px; font-size: 14px; }
@@ -69,24 +69,23 @@ a:hover { text-decoration: underline; }
 
 .hero {
   text-align: center;
-  padding: 72px 24px 64px;
+  padding: 88px 24px 72px;
   background:
-    radial-gradient(ellipse 700px 320px at 50% -60px, var(--accent-wash), transparent 70%),
+    radial-gradient(ellipse 640px 340px at 38% -80px, var(--accent-wash), transparent 70%),
+    radial-gradient(ellipse 640px 340px at 64% -80px, var(--violet-wash), transparent 70%),
     var(--bg);
 }
 
 .hero-logo {
   display: block;
-  width: min(560px, 90vw);
-  margin: 0 auto 8px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  box-shadow: 0 8px 32px rgba(26, 29, 33, 0.12);
+  width: 128px;
+  height: 128px;
+  margin: 0 auto 20px;
 }
 
 .hero h1 {
   margin: 0;
-  font-size: 56px;
+  font-size: 64px;
   line-height: 1.1;
   letter-spacing: 0.12em;
 }
@@ -101,10 +100,39 @@ a:hover { text-decoration: underline; }
 
 .pitch {
   margin: 20px auto 0;
-  font-size: 19px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text);
+  max-width: 680px;
+}
+
+.pitch-sub {
+  margin: 14px auto 0;
+  font-size: 17px;
   color: var(--muted);
   max-width: 560px;
 }
+
+.stat-chips {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 28px auto 0;
+  padding: 0;
+}
+.stat-chips li {
+  padding: 7px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-card);
+  font-size: 14px;
+  color: var(--muted);
+}
+.stat-chips strong { color: var(--accent); }
+.stat-chips li:nth-child(even) strong { color: var(--accent-purple); }
 
 .hero-buttons {
   display: flex;
@@ -127,10 +155,10 @@ a:hover { text-decoration: underline; }
 .btn:hover { text-decoration: none; border-color: var(--accent); }
 
 .btn-primary {
-  background: linear-gradient(135deg, #0a84ff, #7c5cff);
+  background: linear-gradient(135deg, #0071ff, #7d31f8);
   border: none;
   color: #ffffff;
-  box-shadow: 0 4px 20px rgba(10, 132, 255, 0.35);
+  box-shadow: 0 4px 20px rgba(0, 113, 255, 0.30);
 }
 
 .version { margin-top: 20px; font-size: 13px; color: var(--muted); }
@@ -143,7 +171,7 @@ a:hover { text-decoration: underline; }
 .section {
   max-width: 960px;
   margin: 0 auto;
-  padding: 56px 24px;
+  padding: 64px 24px;
   border-top: 1px solid var(--border);
 }
 
@@ -174,6 +202,8 @@ a:hover { text-decoration: underline; }
 .card p { margin: 0; color: var(--muted); font-size: 15px; }
 .card code { color: var(--text); }
 
+.card { transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.card:hover { border-color: #c9d8ff; box-shadow: 0 6px 24px rgba(0, 113, 255, 0.08); }
 .card-link { display: block; color: var(--text); transition: border-color 0.15s ease; }
 .card-link:hover { text-decoration: none; border-color: var(--accent); }
 .card-link h3 { color: var(--text); }
@@ -196,8 +226,8 @@ a:hover { text-decoration: underline; }
 }
 .code code { background: none; padding: 0; }
 
-.c-kw { color: #1a56db; }
-.c-fn { color: #6d28d9; }
+.c-kw { color: #0071ff; }
+.c-fn { color: #7d31f8; }
 .c-num { color: #c2410c; }
 .c-com { color: #6b7280; }
 
@@ -229,6 +259,8 @@ footer {
   color: var(--muted);
   font-size: 14px;
 }
+
+.footer-logo { height: 20px; width: 20px; vertical-align: -4px; margin-right: 4px; }
 
 @media (max-width: 640px) {
   .hero h1 { font-size: 42px; }

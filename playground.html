@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEXA Playground — try NEXA in your browser</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="description" content="Try NEXA in your browser: type NEXA code, press Run, and see the output instantly. No install needed.">
 <style>
   :root {
@@ -12,7 +13,8 @@
     --border: #e3e6ea;
     --text: #1a1d21;
     --muted: #5b6470;
-    --accent: #0a84ff;
+    --accent: #0071ff;
+    --accent-violet: #7d31f8;
     --code-bg: #17171a;
     --code-text: #f2f2f5;
   }
@@ -44,6 +46,8 @@
     color: var(--text);
   }
   .brand:hover { text-decoration: none; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; }
+  .brand-logo { height: 28px; width: 28px; }
   .top-title { color: var(--muted); font-size: 15px; }
   .back { margin-left: auto; font-size: 14px; }
 
@@ -92,7 +96,7 @@
     font-weight: 600;
     cursor: pointer;
   }
-  .btn-run:hover { background: #0070dd; }
+  .btn-run:hover { background: #005fd6; }
   .btn-run:disabled { opacity: 0.6; cursor: default; }
   .btn-ghost {
     padding: 9px 16px;
@@ -176,7 +180,7 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="index.html">NEXA</a>
+  <a class="brand" href="index.html"><img src="nexa-mark.svg" alt="" class="brand-logo">NEXA</a>
   <span class="top-title">Playground</span>
   <a class="back" href="index.html">&larr; Back to NEXA</a>
 </header>

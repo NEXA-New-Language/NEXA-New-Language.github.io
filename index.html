@@ -3,18 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEXA — CODE BEYOND</title>
-<meta name="description" content="NEXA is a small, fast native language with a declarative UI. One language, five native targets.">
+<title>NEXA — a small, fast native language</title>
+<meta name="description" content="NEXA is a small, fast native language with a declarative UI. Build native apps in a blink, with AI, even on a weak PC.">
 <meta name="google-site-verification" content="_kFBrD-zyrgxIhmAsfKeoj9fnX1aYtG-XeWfeanu8VY" />
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="nav">
   <a class="brand" href="#">
-    <img src="nexa-logo.png" alt="NEXA logo" class="brand-logo">
+    <img src="nexa-mark.svg" alt="" class="brand-logo">
     <span>NEXA</span>
   </a>
   <nav class="nav-links">
@@ -30,10 +28,16 @@
 
 <main>
   <section class="hero">
-    <img class="hero-logo" src="nexa-logo.png" alt="NEXA — CODE BEYOND">
+    <img class="hero-logo" src="nexa-mark.svg" alt="NEXA logo">
     <h1>NEXA</h1>
-    <p class="tagline">CODE BEYOND</p>
-    <p class="pitch">A small, fast native language with a declarative UI.<br>One language, five native targets.</p>
+    <p class="pitch">Build native apps with declarative UI &mdash; in a blink, with AI, even on a weak PC.</p>
+    <p class="pitch-sub">A small, fast native language. No VM, no GC, one language, five native targets.</p>
+    <ul class="stat-chips">
+      <li><strong>~0.28s</strong> build (measured)</li>
+      <li><strong>No VM &middot; No GC</strong></li>
+      <li><strong>5</strong> native targets</li>
+      <li><strong>v1.7.0</strong> released</li>
+    </ul>
     <div class="hero-buttons">
       <a class="btn btn-primary" href="playground.html">Try in Browser</a>
       <a class="btn" href="https://github.com/NEXA-New-Language/NEXA-org">Get Started</a>
@@ -94,6 +98,10 @@
         <h3>Packages &amp; builtins <span class="muted">(v1.7)</span></h3>
         <p><code>nexa add</code> installs packages from git or the curated index. Empty arrays (<code>var xs = []</code>), datetime, JSON, and HTTP builtins with header/auth support are built in.</p>
       </div>
+      <div class="card">
+        <h3>Enums &amp; match <span class="muted">(in development)</span></h3>
+        <p>Payload-less enums (<code>Screen.List</code>) with exhaustive <code>match</code> are merged to main and coming in the next release. Valued variants and <code>Option</code>/<code>Result</code> are designed and next.</p>
+      </div>
     </div>
   </section>
 
@@ -151,7 +159,7 @@
       </a>
       <a class="card card-link" href="https://github.com/NEXA-New-Language/NEXA-Grammar.doc">
         <h3>Grammar</h3>
-        <p>The full v1.6 grammar, taught step by step, with the design rationale behind every rule.</p>
+        <p>The full grammar, taught step by step, with the design rationale behind every rule.</p>
       </a>
     </div>
     <p class="section-intro docs-links">Docs:
@@ -184,7 +192,7 @@
 </main>
 
 <footer>
-  <p><a href="https://github.com/NEXA-New-Language">NEXA-New-Language</a> on GitHub &middot; NEXA is released under the <a href="https://github.com/NEXA-New-Language/nexa/blob/main/LICENSE">MIT license</a>.</p>
+  <p><img class="footer-logo" src="nexa-mark.svg" alt=""> <a href="https://github.com/NEXA-New-Language">NEXA-New-Language</a> on GitHub &middot; NEXA is released under the <a href="https://github.com/NEXA-New-Language/nexa/blob/main/LICENSE">MIT license</a>.</p>
 </footer>
 </body>
 </html>
