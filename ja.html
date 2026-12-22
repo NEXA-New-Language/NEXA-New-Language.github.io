@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXA（日本語） — NEXA</title>
+<meta name="description" content="NEXAは宣言的UIを持つ小さく速いネイティブ言語です。VMもGCもなく、5つのネイティブターゲットへコンパイルします。">
+<link rel="canonical" href="https://nexa-new-language.github.io/ja.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="NEXA（日本語） — NEXA">
+<meta property="og:description" content="NEXAは宣言的UIを持つ小さく速いネイティブ言語です。VMもGCもなく、5つのネイティブターゲットへコンパイルします。">
+<meta property="og:url" content="https://nexa-new-language.github.io/ja.html">
+<meta property="og:image" content="https://nexa-new-language.github.io/nexa-mark.svg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NEXA（日本語） — NEXA">
+<meta name="twitter:description" content="NEXAは宣言的UIを持つ小さく速いネイティブ言語です。VMもGCもなく、5つのネイティブターゲットへコンパイルします。">
+<meta name="twitter:image" content="https://nexa-new-language.github.io/nexa-mark.svg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="index.html">
+    <img src="nexa-mark.svg" alt="" class="brand-logo">
+    <span>NEXA</span>
+  </a>
+  <nav class="nav-links">
+    <a href="tour.html">Tour</a>
+    <a href="examples.html">Examples</a>
+    <a href="install.html">Install</a>
+    <a href="playground.html">Playground</a>
+    <a href="story.html">Story</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="ja.html">日本語</a>
+    <a href="https://github.com/NEXA-New-Language/nexa">GitHub</a>
+  </nav>
+</header>
+<main>
+
+  <section class="section page-head">
+    <h1>NEXA</h1>
+    <p class="section-intro">宣言的UIを持つ、小さく速いネイティブ言語です。VMもGCもなく、
+    1つの言語から5つのネイティブターゲット（x86-64 Linux、ARM Linux、Windows x86-64、
+    Intel Mac、Apple Silicon Mac）へコンパイルします。現在のリリースは <strong>v1.8.0</strong>（2026-12-21）。</p>
+    <ul class="stat-chips">
+      <li><strong>約0.28秒</strong> ビルド（素数カウンタ、実測）</li>
+      <li><strong>VMなし・GCなし</strong></li>
+      <li><strong>5</strong> ターゲット</li>
+      <li><strong>10</strong> 公式パッケージ（すべて純NEXA）</li>
+    </ul>
+    <div class="hero-buttons" style="justify-content:flex-start">
+      <a class="btn btn-primary" href="playground.html">ブラウザで試す</a>
+      <a class="btn" href="install.html">インストール</a>
+      <a class="btn" href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.8.0">v1.8.0 ダウンロード</a>
+      <a class="btn" href="index.html">English</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>どんな言語か</h2>
+    <div class="grid">
+      <div class="card"><h3>小さい文法</h3><p>型注釈なし、セミコロンなし。読めば何をするか予測できることを目指しています。</p></div>
+      <div class="card"><h3>ネイティブ実行</h3><p>インタプリタもバイトコードVMもなく、コンパイラがネイティブアセンブリを出して実バイナリにリンクします。メモリは参照カウントで管理します。</p></div>
+      <div class="card"><h3>宣言的UI</h3><p><code>app("Counter") { ... }</code> が実ウィンドウになります。リスト、タブ、スクロール、スタイリング、ファイル保存が組み込みです。</p></div>
+      <div class="card"><h3>enumとOption/Result</h3><p>ペイロード付きenum、網羅的な<code>match</code>、組み込みの<code>Option</code>/<code>Result</code>。不在や失敗はクラッシュではなく、処理する値です。</p></div>
+      <div class="card"><h3>裏側も見える</h3><p>実行時エラーは<code>file:line:col</code>を出し、<code>nexa build --verbose</code>でビルドの全過程が見えます。</p></div>
+      <div class="card"><h3>純NEXAライブラリ</h3><p>公式パッケージ10個はすべて純NEXA製です。ライブラリはCにバインドするのではなく、NEXAに翻訳します。</p></div>
+    </div>
+    <pre class="code"><code>let name = &quot;NEXA&quot;
+var score = 100
+const limit = 1000
+
+action greet(target) {
+    print(&quot;Hello &quot; + target)
+}
+
+if score &gt;= 100 {
+    greet(name)
+} else {
+    print(&quot;Keep going&quot;)
+}
+
+repeat 3 {
+    print(score)
+    score = score - 1
+}
+print(limit)</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>始める</h2>
+    <p>Linux x86-64では、リポジトリの<code>install.sh</code>が最新リリースをダウンロードし、
+    SHA-256を検証してインストールします。OS別の手順は<a href="install.html">インストールページ</a>（英語）にあります。
+    インストールなしで試すなら<a href="playground.html">playground</a>（JavaScriptによるサブセット）か、
+    実コンパイラが動く<a href="https://colab.research.google.com/github/NEXA-New-Language/nexa-demo/blob/main/try-nexa.ipynb">Colab</a>をどうぞ。</p>
+    <pre class="code"><code>./install.sh
+nexa --version
+nexa new hello
+cd hello
+nexa run</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>もっと読む</h2>
+    <p>このページは日本語の入口です。詳しいページは現在英語が中心です:
+    <a href="tour.html">言語ツアー</a>、<a href="examples.html">Examples</a>、
+    <a href="story.html">Story &amp; design</a>（開発の経緯、設計思想、AIの関わり方）、
+    <a href="changelog.html">Changelog</a>、<a href="studio.html">NEXA Studio</a>。
+    日本語の記事は<a href="https://qiita.com/NEXA-lang">Qiita</a>と<a href="https://zenn.dev/nexa_lang">Zenn</a>にあります。</p>
+    <h2>正直な制限</h2>
+    <ul class="limits">
+      <li>WindowsとApple Siliconの実ウィンドウは実機未検証です。Intel MacはUI非対応です。</li>
+      <li>HTTP組み込み関数はシステムの<code>curl</code>を使います。JSONはトップレベルキーのみです。</li>
+      <li>参照カウントの循環はリークします（クラッシュはしません）。</li>
+      <li>実機での実行検証は主にx86-64 Linuxです。他のバックエンドはアセンブリ確認が中心です。</li>
+    </ul>
+  </section>
+
+</main>
+<footer>
+  <p><img class="footer-logo" src="nexa-mark.svg" alt=""> <a href="https://github.com/NEXA-New-Language">NEXA-New-Language</a> on GitHub &middot; NEXA is released under the <a href="https://github.com/NEXA-New-Language/nexa/blob/main/LICENSE">MIT license</a>.</p>
+  <p class="footer-links">
+    <a href="tour.html">Tour</a> &middot;
+    <a href="examples.html">Examples</a> &middot;
+    <a href="install.html">Install</a> &middot;
+    <a href="studio.html">Studio</a> &middot;
+    <a href="story.html">Story &amp; design</a> &middot;
+    <a href="changelog.html">Changelog</a> &middot;
+    <a href="ja.html">日本語</a> &middot;
+    <a href="https://qiita.com/NEXA-lang">Qiita</a> &middot;
+    <a href="https://zenn.dev/nexa_lang">Zenn</a> &middot;
+    <a href="https://dev.to/nexa_lang">dev.to</a>
+  </p>
+</footer>
+</body>
+</html>

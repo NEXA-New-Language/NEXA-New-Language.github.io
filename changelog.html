@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog — NEXA</title>
+<meta name="description" content="NEXA releases v1.0.0 to v1.8.0 and Ecosystem bundles, with dates and what changed.">
+<link rel="canonical" href="https://nexa-new-language.github.io/changelog.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="Changelog — NEXA">
+<meta property="og:description" content="NEXA releases v1.0.0 to v1.8.0 and Ecosystem bundles, with dates and what changed.">
+<meta property="og:url" content="https://nexa-new-language.github.io/changelog.html">
+<meta property="og:image" content="https://nexa-new-language.github.io/nexa-mark.svg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Changelog — NEXA">
+<meta name="twitter:description" content="NEXA releases v1.0.0 to v1.8.0 and Ecosystem bundles, with dates and what changed.">
+<meta name="twitter:image" content="https://nexa-new-language.github.io/nexa-mark.svg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="index.html">
+    <img src="nexa-mark.svg" alt="" class="brand-logo">
+    <span>NEXA</span>
+  </a>
+  <nav class="nav-links">
+    <a href="tour.html">Tour</a>
+    <a href="examples.html">Examples</a>
+    <a href="install.html">Install</a>
+    <a href="playground.html">Playground</a>
+    <a href="story.html">Story</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="ja.html">日本語</a>
+    <a href="https://github.com/NEXA-New-Language/nexa">GitHub</a>
+  </nav>
+</header>
+<main>
+
+  <section class="section page-head">
+    <h1>Changelog</h1>
+    <p class="section-intro">Compiler releases from v1.0.0 to v1.8.0, plus the Ecosystem bundles.
+    Dates are JST, from the public release history. Each version links to its GitHub release,
+    where the archives and checksums live. After v1.8, releases move in smaller steps:
+    one feature per minor version, fixes as patches.</p>
+  </section>
+  <section class="section">
+    <div class="timeline">
+    <div class="tl-item"><p class="tl-date">2026-12-21</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.8.0">v1.8.0</a></strong></p>
+    <ul class="limits"><li>Foundation builtins: <code>substring</code>, <code>char_at</code>, <code>to_string</code>, <code>parse_int</code> / <code>parse_float</code>.</li><li><code>break</code> / <code>continue</code> / <code>for</code> loops.</li><li>Enum payloads, generic enums, built-in <code>Option</code> / <code>Result</code>.</li><li>Runtime errors report <code>file:line:col</code>; undefined actions get a did-you-mean suggestion.</li><li>Build log summary by default, <code>--verbose</code> for everything the build does.</li><li>First release with SBOM, build attestations, and Immutable Releases.</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-12-21</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/.github/releases/tag/ecosystem-v1.8.0">ecosystem-v1.8.0</a></strong></p>
+    <ul class="limits"><li>Compiler for five targets plus NEXA Studio and Ncode (Linux AppImage / deb / rpm), with checksums.</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-12-22</p>
+    <p><strong>After v1.8.0 (unreleased)</strong></p>
+    <ul class="limits"><li>Optimization: function calls no longer zero the whole program's frame — only the heap-typed slots that need it. Large programs with many calls run up to about 30&times; faster; see <a href="index.html#benchmarks">Performance</a>.</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-12-18</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.7.0">v1.7.0</a></strong></p>
+    <ul class="limits"><li>Package system: git dependencies plus a curated index (<code>nexa add</code> / <code>nexa search</code>), lockfile pinning commit SHAs.</li><li>Empty-array inference (<code>var xs = []</code>), datetime and JSON builtins, HTTP builtins with headers.</li><li>Critical bug fixes and repository hardening (CI, dependency review, attestations prepared).</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-12-12</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.6.0">v1.6.0</a></strong></p>
+    <ul class="limits"><li>UI: <code>ForEach</code> lists, conditional rendering, Tabs, Scroll, styling, file save/load.</li><li>Package system groundwork and the first index packages (math, strings).</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-12-11</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.5.0">v1.5.0</a></strong></p>
+    <ul class="limits"><li>UI programs target Windows x86-64 and Apple Silicon Mac (real windows not yet verified).</li><li><code>nexa check</code> reports all errors, not just the first.</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-12-10</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.3.0">v1.3.0</a></strong></p>
+    <ul class="limits"><li>Apple Silicon native target and <code>--target</code> cross-compilation (v1.2 folded into this release).</li><li>VS Code extension begins.</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-11-29</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.1.0">v1.1.0</a></strong></p>
+    <ul class="limits"><li>ARM Linux, Windows x86-64, and Intel Mac backends — four targets.</li><li>Modules (<code>import</code>), overloading, structs, arrays.</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-11-28</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.0.0">v1.0.0</a></strong></p>
+    <ul class="limits"><li>First release: UI 1.0 compiler, calculator sample, checked arithmetic, Linux x86-64.</li><li>The language core — lexer, parser, x86-64 code generation, project system — was built September–November 2026, before this release. See the <a href="story.html">story page</a>.</li></ul></div>
+    </div>
+    <p class="muted">v1.2 and v1.4 had no standalone releases; they were folded into the next version.
+    Ecosystem bundles: <a href="https://github.com/NEXA-New-Language/.github/releases">all Ecosystem releases</a>.</p>
+  </section>
+
+</main>
+<footer>
+  <p><img class="footer-logo" src="nexa-mark.svg" alt=""> <a href="https://github.com/NEXA-New-Language">NEXA-New-Language</a> on GitHub &middot; NEXA is released under the <a href="https://github.com/NEXA-New-Language/nexa/blob/main/LICENSE">MIT license</a>.</p>
+  <p class="footer-links">
+    <a href="tour.html">Tour</a> &middot;
+    <a href="examples.html">Examples</a> &middot;
+    <a href="install.html">Install</a> &middot;
+    <a href="studio.html">Studio</a> &middot;
+    <a href="story.html">Story &amp; design</a> &middot;
+    <a href="changelog.html">Changelog</a> &middot;
+    <a href="ja.html">日本語</a> &middot;
+    <a href="https://qiita.com/NEXA-lang">Qiita</a> &middot;
+    <a href="https://zenn.dev/nexa_lang">Zenn</a> &middot;
+    <a href="https://dev.to/nexa_lang">dev.to</a>
+  </p>
+</footer>
+</body>
+</html>

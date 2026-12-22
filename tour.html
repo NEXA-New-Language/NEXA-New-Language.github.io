@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language tour — NEXA</title>
+<meta name="description" content="NEXA in one page: basics, types, actions, structs, enums, Option/Result, arrays, strings, declarative UI, and the CLI. Every example verified with the v1.8.0 compiler.">
+<link rel="canonical" href="https://nexa-new-language.github.io/tour.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="Language tour — NEXA">
+<meta property="og:description" content="NEXA in one page: basics, types, actions, structs, enums, Option/Result, arrays, strings, declarative UI, and the CLI. Every example verified with the v1.8.0 compiler.">
+<meta property="og:url" content="https://nexa-new-language.github.io/tour.html">
+<meta property="og:image" content="https://nexa-new-language.github.io/nexa-mark.svg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Language tour — NEXA">
+<meta name="twitter:description" content="NEXA in one page: basics, types, actions, structs, enums, Option/Result, arrays, strings, declarative UI, and the CLI. Every example verified with the v1.8.0 compiler.">
+<meta name="twitter:image" content="https://nexa-new-language.github.io/nexa-mark.svg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="index.html">
+    <img src="nexa-mark.svg" alt="" class="brand-logo">
+    <span>NEXA</span>
+  </a>
+  <nav class="nav-links">
+    <a href="tour.html">Tour</a>
+    <a href="examples.html">Examples</a>
+    <a href="install.html">Install</a>
+    <a href="playground.html">Playground</a>
+    <a href="story.html">Story</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="ja.html">日本語</a>
+    <a href="https://github.com/NEXA-New-Language/nexa">GitHub</a>
+  </nav>
+</header>
+<main>
+
+  <section class="section page-head">
+    <h1>Language tour</h1>
+    <p class="section-intro">NEXA in one page. Every program below was compiled and run with the
+    v1.8.0 compiler on x86-64 Linux before being put here; the UI example was checked with
+    <code>nexa check</code> and rendered in a real GTK window under a virtual display.
+    The full reference is the <a href="https://github.com/NEXA-New-Language/nexa#readme">compiler README</a>.</p>
+  </section>
+
+  <section class="section">
+    <h2>Basics</h2>
+    <p>Statements are separated by newlines; semicolons are forbidden. Comments start with
+    <code>//</code>. <code>let</code> binds an immutable name, <code>var</code> a mutable one,
+    <code>const</code> a constant. There are no type annotations — types are inferred and checked.</p>
+    <pre class="code"><code>let name = &quot;NEXA&quot;
+var score = 100
+const limit = 1000
+
+action greet(target) {
+    print(&quot;Hello &quot; + target)
+}
+
+if score &gt;= 100 {
+    greet(name)
+} else {
+    print(&quot;Keep going&quot;)
+}
+
+repeat 3 {
+    print(score)
+    score = score - 1
+}
+print(limit)</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>Types and operators</h2>
+    <p>Four basic types: <code>Int</code>, <code>Float</code>, <code>String</code>, <code>Bool</code>.
+    Arithmetic is <code>+ - * / %</code>, comparison <code>== != &lt; &lt;= &gt; &gt;=</code>,
+    logic <code>and</code> / <code>or</code> / <code>not</code>. Strings join with <code>+</code>
+    and compare by content. Integer arithmetic is checked: overflow traps at runtime instead of wrapping.</p>
+    <pre class="code"><code>let count = 42
+let ratio = 1.5
+let label = &quot;items&quot;
+let ready = true
+print(count)
+print(ratio)
+print(label)
+print(ready)
+print(count + 8)
+print(label + &quot;!&quot;)
+print(ready and count &gt; 0)</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>Actions</h2>
+    <p>Functions are <code>action</code>s. Parameter and return types are inferred from uses and
+    call sites. Several actions may share one name if their parameter types differ (overloading).</p>
+    <pre class="code"><code>action add(a, b) {
+    return a + b
+}
+
+action fib(n) {
+    if n &lt; 2 {
+        return n
+    }
+    return fib(n - 1) + fib(n - 2)
+}
+
+action log(msg) {
+    print(msg)
+}
+action log(n) {
+    print(n + 1)
+}
+
+print(add(10, 20))
+print(fib(10))
+log(&quot;hello&quot;)
+log(41)</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>Structs</h2>
+    <p>A struct groups named fields. Field types are <code>Int</code>, <code>Float</code>,
+    <code>String</code>, <code>Bool</code>, or another struct. Structs are heap values and
+    reference counted; <code>let q = p</code> aliases the same block.</p>
+    <pre class="code"><code>struct Point {
+    x: Int
+    y: Int
+}
+
+struct Player {
+    name: String
+    pos: Point
+    hp: Int
+}
+
+let p = Point { x: 10, y: 20 }
+print(p.x)
+p.x = 30
+let player = Player { name: &quot;hero&quot;, pos: p, hp: 100 }
+print(player.pos.x)
+print(player.name)</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>Enums and match</h2>
+    <p>An enum is a closed set of variants; a variant may carry payload values. Construction is
+    always qualified (<code>Shape.Circle(2.0)</code>), and <code>match</code> must cover every
+    variant or end with a <code>_</code> wildcard arm.</p>
+    <pre class="code"><code>enum Shape {
+    Point
+    Circle(Float)
+    Rect(Float, Float)
+    Label(String)
+}
+
+var shape = Shape.Circle(2.0)
+print(shape)
+print(shape == Shape.Circle(2.0))
+match shape {
+    Point { print(&quot;point&quot;) }
+    Circle(r) { print(r) }
+    Rect(w, h) { print(w + h) }
+    Label(text) { print(text) }
+}</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>Option and Result</h2>
+    <p><code>Option&lt;T&gt;</code> and <code>Result&lt;T, E&gt;</code> are built in as ordinary
+    generic enums. Absence and failure are values you handle with <code>match</code>, not crashes.
+    Your own generic enums work the same way.</p>
+    <pre class="code"><code>action load(ok) {
+    if ok {
+        return Result.Ok(&quot;data&quot;)
+    }
+    return Result.Err(&quot;missing&quot;)
+}
+
+match load(true) {
+    Ok(text) { print(text) }
+    Err(msg) { print(msg) }
+}
+match load(false) {
+    Ok(text) { print(text) }
+    Err(msg) { print(msg) }
+}
+print(Option.Some(1))
+var maybe = Option.Some(1)
+maybe = Option.None
+print(maybe)</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>Arrays and for</h2>
+    <p>An array literal holds elements of one type. Indexing is bounds-checked; an out-of-range
+    index traps with <code>file:line:col: index out of bounds</code>. <code>var xs = []</code>
+    works — the element type is inferred from the first <code>append</code>.
+    <code>for item in items</code> iterates an array, with an optional index:
+    <code>for item, i in items</code>. <code>break</code> and <code>continue</code> work in
+    <code>for</code>, <code>while</code>, and <code>repeat</code>.</p>
+    <pre class="code"><code>let scores = [10, 20, 30]
+print(len(scores))
+print(scores[1])
+scores[0] = 99
+
+var xs = []
+append(xs, 42)
+print(xs[0])
+
+for s in scores {
+    print(s)
+}
+for s, i in scores {
+    if s == 20 {
+        continue
+    }
+    if i == 2 {
+        break
+    }
+    print(s)
+}</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>Loops</h2>
+    <p><code>while</code> repeats while a condition holds; <code>repeat n</code> repeats a counted
+    number of times.</p>
+    <pre class="code"><code>var i = 0
+while i &lt; 5 {
+    i = i + 1
+    if i == 3 {
+        continue
+    }
+    print(i)
+}
+repeat 2 {
+    print(&quot;again&quot;)
+}</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>Strings and builtins</h2>
+    <p><code>substring(s, start, length)</code> and <code>char_at(s, i)</code> index bytes, like
+    <code>len(s)</code>, and clamp instead of trapping. <code>to_string(x)</code> renders a value
+    as <code>print</code> does. <code>parse_int</code> / <code>parse_float</code> require the whole
+    text to be one number; anything else reads as <code>0</code> / <code>0.0</code>.
+    There are also file (<code>save_text</code> / <code>load_text</code>), datetime
+    (<code>now</code>, <code>today</code>), JSON (top-level keys), and HTTP builtins —
+    see the README for the exact rules and limits.</p>
+    <pre class="code"><code>let s = &quot;hello world&quot;
+print(len(s))
+print(substring(s, 0, 5))
+print(char_at(s, 6))
+print(to_string(42))
+print(parse_int(&quot;123&quot;) + 1)
+print(parse_float(&quot;1.5&quot;) + 0.5)
+print(parse_int(&quot;nope&quot;))
+let parts = split(&quot;a,b,c&quot;, &quot;,&quot;)
+print(len(parts))
+print(parts[1])</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>Declarative UI</h2>
+    <p>A UI program is one <code>app("Name") { ... }</code> with <code>state</code> values and
+    exactly one <code>Window</code>. The UI re-evaluates whenever state changes, and compiles to
+    a real native window (GTK on Linux; Windows and Apple Silicon targets exist but real windows
+    there are not yet verified; Intel Mac UI is not supported). Components include
+    <code>Column</code>, <code>Row</code>, <code>Text</code>, <code>Button</code>,
+    <code>TextField</code>, <code>Checkbox</code>, <code>Tabs</code>, <code>Scroll</code>, and
+    <code>ForEach</code> lists. More in <a href="examples.html">Examples</a>.</p>
+    <pre class="code"><code>app(&quot;Counter&quot;) {
+    state count = 0
+
+    Window {
+        title(&quot;Counter&quot;)
+        size(480, 320)
+
+        Column {
+            spacing(12)
+            padding(16)
+
+            Text(&quot;Hello, NEXA!&quot;)
+            Text(count)
+
+            Button(&quot;Increment&quot;) {
+                on_click {
+                    count = count + 1
+                }
+            }
+
+            Button(&quot;Reset&quot;) {
+                on_click {
+                    count = 0
+                }
+            }
+        }
+    }
+}</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>Modules and packages</h2>
+    <p><code>import "utils.nexa"</code> loads a file relative to the importing file.
+    <code>import mylib</code> loads a package declared in <code>nexa.toml</code>, added with
+    <code>nexa add</code> from the curated index, a git URL, or a local path. The 10 official
+    packages are listed on the <a href="index.html#packages">front page</a>.</p>
+  </section>
+
+  <section class="section">
+    <h2>CLI</h2>
+    <pre class="code"><code>nexa new my_app        # create a project
+cd my_app
+nexa check             # syntax + semantic check, no binary
+nexa lint              # advisory warnings
+nexa build             # native binary (debug)
+nexa build --release   # optimized
+nexa build --verbose   # show everything the build does
+nexa build --target aarch64-apple-darwin   # cross-compile
+nexa run               # build and execute
+nexa run example.nexa  # single file, no project needed
+nexa test              # run tests in tests/
+nexa add arrays        # add a package from the index
+nexa search            # search the package index
+nexa --version</code></pre>
+    <p class="muted">Targets: <code>x86_64-linux-gnu</code>, <code>aarch64-linux-gnu</code>,
+    <code>x86_64-windows</code>, <code>x86_64-apple-darwin</code>,
+    <code>aarch64-apple-darwin</code>. Runtime errors report <code>file:line:col</code>.</p>
+  </section>
+
+</main>
+<footer>
+  <p><img class="footer-logo" src="nexa-mark.svg" alt=""> <a href="https://github.com/NEXA-New-Language">NEXA-New-Language</a> on GitHub &middot; NEXA is released under the <a href="https://github.com/NEXA-New-Language/nexa/blob/main/LICENSE">MIT license</a>.</p>
+  <p class="footer-links">
+    <a href="tour.html">Tour</a> &middot;
+    <a href="examples.html">Examples</a> &middot;
+    <a href="install.html">Install</a> &middot;
+    <a href="studio.html">Studio</a> &middot;
+    <a href="story.html">Story &amp; design</a> &middot;
+    <a href="changelog.html">Changelog</a> &middot;
+    <a href="ja.html">日本語</a> &middot;
+    <a href="https://qiita.com/NEXA-lang">Qiita</a> &middot;
+    <a href="https://zenn.dev/nexa_lang">Zenn</a> &middot;
+    <a href="https://dev.to/nexa_lang">dev.to</a>
+  </p>
+</footer>
+</body>
+</html>
