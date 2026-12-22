@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story &amp; design — NEXA</title>
+<meta name="description" content="How NEXA was built: the timeline from the first commit in September 2026, the design principles behind it, and how AI is involved in its development.">
+<link rel="canonical" href="https://nexa-new-language.github.io/story.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="Story &amp; design — NEXA">
+<meta property="og:description" content="How NEXA was built: timeline, design principles, and AI involvement, stated plainly.">
+<meta property="og:url" content="https://nexa-new-language.github.io/story.html">
+<meta property="og:image" content="https://nexa-new-language.github.io/nexa-mark.svg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Story &amp; design — NEXA">
+<meta name="twitter:description" content="How NEXA was built: timeline, design principles, and AI involvement, stated plainly.">
+<meta name="twitter:image" content="https://nexa-new-language.github.io/nexa-mark.svg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="index.html">
+    <img src="nexa-mark.svg" alt="" class="brand-logo">
+    <span>NEXA</span>
+  </a>
+  <nav class="nav-links">
+    <a href="playground.html">Playground</a>
+    <a href="index.html#quickstart">Quick Start</a>
+    <a href="index.html#features">Features</a>
+    <a href="index.html#packages">Packages</a>
+    <a href="index.html#benchmarks">Benchmarks</a>
+    <a href="story.html">Story</a>
+    <a href="https://github.com/NEXA-New-Language/nexa">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="section page-head">
+    <h1>Story &amp; design</h1>
+    <p class="section-intro">NEXA is a small native language with a declarative UI, developed in the open
+    since September 2026. This page records how it was built, the principles behind it,
+    and how AI is involved. Dates and numbers are from the public commit history.</p>
+    <ul class="stat-chips">
+      <li><strong>90 days</strong> of development so far</li>
+      <li><strong>121</strong> commits in the compiler repository</li>
+      <li><strong>21</strong> repositories in the organization</li>
+      <li><strong>7</strong> compiler releases</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Design principles</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Small grammar</h3>
+        <p>Intuitive, simple, and fast to execute. There is little to memorize:
+        no type annotations, no semicolons, and a program reads close to what it does.</p>
+      </div>
+      <div class="card">
+        <h3>Intent, with the internals visible</h3>
+        <p>You write what you mean. When you want to see what the computer is doing,
+        <code>nexa build --verbose</code> shows type inference, instruction counts,
+        retain/release insertions, and the actual link commands.</p>
+      </div>
+      <div class="card">
+        <h3>Libraries in pure NEXA</h3>
+        <p>NEXA is not meant to become a remote control for C. Libraries are translated
+        into pure NEXA; C stays an internal detail of the runtime. All 10 official
+        packages are written in NEXA itself.</p>
+      </div>
+      <div class="card">
+        <h3>No VM, no GC</h3>
+        <p>The compiler emits native assembly. Memory is reference-counted, with
+        retain/release inserted by the compiler, so cleanup is deterministic and
+        there is no tracing garbage collector.</p>
+      </div>
+      <div class="card">
+        <h3>Self-hosting is a proof, not a driver</h3>
+        <p>Writing the compiler in NEXA is a milestone to reach, not a reason to
+        bend the language. Features are justified by user value first.</p>
+      </div>
+      <div class="card">
+        <h3>Limits stated plainly</h3>
+        <p>What does not work yet is written down as such — on this site, in the
+        README, and in release notes. Unverified is called unverified.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Timeline</h2>
+    <p class="section-intro">The foundation came first, over about two months. Public releases and
+    ecosystem work followed.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <p class="tl-date">2026-09-23</p>
+        <p>First commit. A README describing a language and ecosystem for
+        apps, games, UI, 2D/3D graphics, and AI — the scope was there from the start.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-11-08</p>
+        <p>Lexer, parser, AST, and diagnostics implemented.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-11-09</p>
+        <p>x86-64 native code generation with standalone ELF binaries, the full
+        grammar implemented natively, and the project system 1.0
+        (CLI, manifest, lockfile).</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-11-28</p>
+        <p>Development with AI as a pair-programming partner begins (see below).
+        The UI 1.0 compiler lands, and <strong>v1.0.0</strong> is released for Linux x86-64.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-11-29</p>
+        <p>AArch64, Windows x86-64, and Intel Mac backends added. <strong>v1.1.0</strong> released.
+        The organization, grammar documentation, and Ncode repositories start.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-11-30</p>
+        <p>NEXA Studio, the Tauri-based IDE, begins.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-12-01</p>
+        <p>This website, the demo repository, and the ecosystem release infrastructure start.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-12-10</p>
+        <p>Apple Silicon native target. <strong>v1.3.0</strong> released. VS Code extension begins.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-12-11</p>
+        <p>UI on Windows and Apple Silicon. <strong>v1.5.0</strong> released.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-12-12</p>
+        <p>UI 1.6 (ForEach, file persistence, conditional rendering, tabs, scrolling, styling)
+        and the package system: git dependencies with a curated index,
+        <code>nexa add</code> / <code>nexa search</code>. <strong>v1.6.0</strong> released.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-12-18</p>
+        <p>Hardening pass: weakness fixes, fatal-bug fixes, CI, attestations and SBOM.
+        <strong>v1.7.0</strong> released.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-12-19</p>
+        <p>Reference-counting leak fix; enums with exhaustive <code>match</code>.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-12-20</p>
+        <p>Eight new pure-NEXA packages published; the index grows from 2 to 10 packages.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-12-21</p>
+        <p>Foundation builtins, <code>break</code>/<code>continue</code>/<code>for</code>,
+        runtime error locations, enum payloads with <code>Option</code>/<code>Result</code>,
+        and the build log. <strong>v1.8.0</strong> and ecosystem 1.8.0 released.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-12-22</p>
+        <p>First optimization slice merged: function entry now zeroes only the
+        heap-typed frame slots that need it, instead of the whole program's frame.
+        In a larger program, the same code went from 0.448s to 0.0148s.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>How AI is involved</h2>
+    <p>The concept and the language core — lexer, parser, x86-64 code generation,
+    and the project system — were built from September to November 2026.
+    Since 2026-11-28, NEXA has been developed with AI (Muse) as a
+    pair-programming partner. Much of the implementation since the UI compiler
+    has been written together with AI; design, direction, review, and release
+    decisions are made by a human.</p>
+    <p class="muted">Commit authorship in the public history is the human account throughout,
+    which is why this is stated here explicitly.</p>
+  </section>
+
+  <section class="section">
+    <h2>Known limits</h2>
+    <ul class="limits">
+      <li>Real windows on Windows and Apple Silicon are not yet verified on real hardware; Linux x86-64 is where most real execution is verified.</li>
+      <li>HTTP builtins shell out to the system <code>curl</code>.</li>
+      <li>JSON support covers top-level keys only.</li>
+      <li>Reference-counting cycles leak; there is no cycle collector.</li>
+      <li>Array operations are still minimal (mainly <code>append</code> and <code>len</code> built in; the arrays package covers more).</li>
+      <li>Intel Mac does not support UI programs. ARM Windows runs through Prism translation only.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p><img class="footer-logo" src="nexa-mark.svg" alt=""> <a href="https://github.com/NEXA-New-Language">NEXA-New-Language</a> on GitHub &middot; NEXA is released under the <a href="https://github.com/NEXA-New-Language/nexa/blob/main/LICENSE">MIT license</a>.</p>
+  <p class="footer-links">
+    <a href="https://github.com/NEXA-New-Language">GitHub</a> &middot;
+    <a href="https://qiita.com/NEXA-lang">Qiita</a> &middot;
+    <a href="https://zenn.dev/nexa_lang">Zenn</a> &middot;
+    <a href="https://dev.to/nexa_lang">dev.to</a>
+  </p>
+</footer>
+</body>
+</html>

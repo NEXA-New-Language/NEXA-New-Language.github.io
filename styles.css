@@ -267,3 +267,31 @@ footer {
   .nav-links { display: none; }
   .section { padding: 40px 20px; }
 }
+
+/* --- Story page, limits, footer links --- */
+
+.page-head { border-top: none; padding-top: 56px; }
+.page-head h1 { margin: 0 0 8px; font-size: 40px; letter-spacing: -0.01em; }
+.page-head .stat-chips { justify-content: flex-start; margin-top: 20px; }
+
+.timeline { border-left: 2px solid var(--border); margin-left: 6px; padding-left: 24px; }
+.tl-item { position: relative; padding: 0 0 20px; }
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0071ff, #7d31f8);
+}
+.tl-item p { margin: 0; color: var(--muted); font-size: 15px; }
+.tl-item p strong { color: var(--text); }
+.tl-item .tl-date { color: var(--accent); font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+
+.limits { margin: 0; padding-left: 20px; color: var(--muted); }
+.limits li { margin-bottom: 8px; }
+.limits code { color: var(--text); }
+
+.footer-links { margin-top: 8px; }
