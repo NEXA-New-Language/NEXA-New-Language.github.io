@@ -46,9 +46,55 @@
     <p class="section-intro">コンパイラリポジトリの<code>examples/</code>にあるプログラムを、
     そのまま載せています。UIサンプル3つはすべてv1.8.0コンパイラで<code>nexa check</code>を通り、
     カウンタは仮想ディスプレイ上の実GTKウィンドウで描画しました（x86-64 Linux）。
-    これらのUIプログラム自体のスクリーンショットはまだこのページに無く、今はコードがサンプルです。
-    （Studio自体の写真は<a href="ja-studio.html">Studioページ</a>にあります。）
+    より大きなUIプログラム「NEXA Tasks」の画面を下に載せています。Studio自体の写真は
+    <a href="ja-studio.html">Studioページ</a>にあります。
     全ソース: <a href="https://github.com/NEXA-New-Language/nexa/tree/main/examples">GitHubのexamples/</a>。</p>
+  </section>
+
+  <section class="section">
+    <h2>NEXA Tasks — 宣言的UIのダッシュボード</h2>
+    <p>NEXAの宣言的UIで書いたタスクダッシュボードです。色付きコンテナ、統計カード、
+    タスク行、入力行を、<code>background</code>、<code>color</code>、<code>font_size</code>、
+    <code>bold</code>などのスタイリングと一緒にコードで宣言しています。v1.8.0コンパイラで
+    コンパイルし、x86-64 Linuxの実GTKウィンドウ（仮想ディスプレイ）から撮影しました。</p>
+    <figure class="shot showcase-shot">
+      <img src="ui-showcase.png" width="780" height="721" alt="NEXA Tasksダッシュボード: 青いヘッダー、色付き統計カード、タスク一覧" loading="lazy">
+      <figcaption>ネイティブGTKウィンドウとして動くNEXA Tasks（Linuxで撮影）。Windowsと
+      Apple Siliconのウィンドウは実機未検証です。</figcaption>
+    </figure>
+    <p>プログラムは362行あります。以下は冒頭（ヘッダーとレイアウト）の抜粋で、残りは省略しています。</p>
+    <pre class="code"><code>app(&quot;NEXA Tasks&quot;) {
+    state new_task = &quot;Ship v1.9&quot;
+    state remaining = 3
+
+    Window {
+        title(&quot;NEXA Tasks&quot;)
+        size(780, 600)
+
+        Column {
+            spacing(14)
+            padding(0)
+
+            Container {
+                background(&quot;#0071FF&quot;)
+
+                Column {
+                    spacing(4)
+                    padding(22)
+
+                    Text(&quot;NEXA Tasks&quot;) {
+                        align(&quot;left&quot;)
+                        font_size(30)
+                        bold(true)
+                        color(&quot;#FFFFFF&quot;)
+                    }
+                    // ...
+                }
+            }
+            // stat cards, task rows, input row ...
+        }
+    }
+}</code></pre>
   </section>
 
   <section class="section">

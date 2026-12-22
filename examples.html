@@ -46,9 +46,56 @@
     <p class="section-intro">Programs from the compiler repository's <code>examples/</code>
     directory, shown as they are. All three UI examples pass <code>nexa check</code> with the
     v1.8.0 compiler, and the counter was rendered in a real GTK window under a virtual display
-    (x86-64 Linux). Screenshots of these UI programs are not on this page yet — the code is
-    the example for now. (Studio itself is pictured on the <a href="studio.html">Studio page</a>.)
+    (x86-64 Linux). A larger UI program, NEXA Tasks, is pictured below; Studio itself is
+    pictured on the <a href="studio.html">Studio page</a>.
     Full sources: <a href="https://github.com/NEXA-New-Language/nexa/tree/main/examples">examples/ on GitHub</a>.</p>
+  </section>
+
+  <section class="section">
+    <h2>NEXA Tasks — a declarative UI dashboard</h2>
+    <p>A task dashboard written in NEXA's declarative UI: colored containers, stat cards,
+    task rows, and an input row, all declared in code with <code>background</code>,
+    <code>color</code>, <code>font_size</code>, and <code>bold</code> styling. Compiled with
+    the v1.8.0 compiler and captured from a real GTK window on x86-64 Linux (virtual display).</p>
+    <figure class="shot showcase-shot">
+      <img src="ui-showcase.png" width="780" height="721" alt="NEXA Tasks dashboard: blue header, colored stat cards, task list" loading="lazy">
+      <figcaption>NEXA Tasks running as a native GTK window (Linux capture). Windows and
+      Apple Silicon windows are not yet verified on real hardware.</figcaption>
+    </figure>
+    <p>The program is 362 lines; this is the opening excerpt (header and layout), with the
+    rest omitted.</p>
+    <pre class="code"><code>app(&quot;NEXA Tasks&quot;) {
+    state new_task = &quot;Ship v1.9&quot;
+    state remaining = 3
+
+    Window {
+        title(&quot;NEXA Tasks&quot;)
+        size(780, 600)
+
+        Column {
+            spacing(14)
+            padding(0)
+
+            Container {
+                background(&quot;#0071FF&quot;)
+
+                Column {
+                    spacing(4)
+                    padding(22)
+
+                    Text(&quot;NEXA Tasks&quot;) {
+                        align(&quot;left&quot;)
+                        font_size(30)
+                        bold(true)
+                        color(&quot;#FFFFFF&quot;)
+                    }
+                    // ...
+                }
+            }
+            // stat cards, task rows, input row ...
+        }
+    }
+}</code></pre>
   </section>
 
   <section class="section">
