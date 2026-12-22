@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>言語ツアー — NEXA</title>
+<meta name="description" content="NEXAを1ページで。基礎、型、action、struct、enum、Option/Result、配列、文字列、宣言的UI、CLI。例はすべてv1.8.0コンパイラで検証済みです。">
+<link rel="canonical" href="https://nexa-new-language.github.io/ja-tour.html">
+<link rel="alternate" hreflang="en" href="https://nexa-new-language.github.io/tour.html">
+<link rel="alternate" hreflang="ja" href="https://nexa-new-language.github.io/ja-tour.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="言語ツアー — NEXA">
+<meta property="og:description" content="NEXAを1ページで。基礎、型、action、struct、enum、Option/Result、配列、文字列、宣言的UI、CLI。例はすべてv1.8.0コンパイラで検証済みです。">
+<meta property="og:url" content="https://nexa-new-language.github.io/ja-tour.html">
+<meta property="og:image" content="https://nexa-new-language.github.io/og-image.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="言語ツアー — NEXA">
+<meta name="twitter:description" content="NEXAを1ページで。基礎、型、action、struct、enum、Option/Result、配列、文字列、宣言的UI、CLI。例はすべてv1.8.0コンパイラで検証済みです。">
+<meta name="twitter:image" content="https://nexa-new-language.github.io/og-image.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="ja.html">
+    <img src="nexa-mark.svg" alt="" class="brand-logo">
+    <span>NEXA</span>
+  </a>
+  <nav class="nav-links">
+    <a href="ja-tour.html">言語ツアー</a>
+    <a href="ja-examples.html">サンプル</a>
+    <a href="ja-install.html">インストール</a>
+    <a href="playground.html">Playground</a>
+    <a href="ja-story.html">物語</a>
+    <a href="ja-changelog.html">変更履歴</a>
+    <a href="tour.html">English</a>
+    <a href="https://github.com/NEXA-New-Language/nexa">GitHub</a>
+  </nav>
+</header>
+<main>
+
+  <section class="section page-head">
+    <h1>言語ツアー</h1>
+    <p class="section-intro">NEXAを1ページで。以下のプログラムはすべて、ここに載せる前に
+    v1.8.0コンパイラでx86-64 Linux上でコンパイル・実行して確認しています。UIの例は
+    <code>nexa check</code>を通し、仮想ディスプレイ上の実GTKウィンドウで描画しました。
+    完全なリファレンスは<a href="https://github.com/NEXA-New-Language/nexa#readme">コンパイラREADME</a>（英語）です。
+    ブラウザで試せる<a href="playground.html">Playground</a>は英語ページです。</p>
+  </section>
+
+  <section class="section">
+    <h2>基礎</h2>
+    <p>文は改行で区切り、セミコロンは禁止です。コメントは<code>//</code>から始まります。
+    <code>let</code>は変更できない名前、<code>var</code>は変更できる名前、<code>const</code>は定数です。
+    型注釈はなく、型は推論されて検査されます。</p>
+    <pre class="code"><code>let name = &quot;NEXA&quot;
+var score = 100
+const limit = 1000
+
+action greet(target) {
+    print(&quot;Hello &quot; + target)
+}
+
+if score &gt;= 100 {
+    greet(name)
+} else {
+    print(&quot;Keep going&quot;)
+}
+
+repeat 3 {
+    print(score)
+    score = score - 1
+}
+print(limit)</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>型と演算子</h2>
+    <p>基本型は4つ。<code>Int</code>、<code>Float</code>、<code>String</code>、<code>Bool</code>です。
+    算術は<code>+ - * / %</code>、比較は<code>== != &lt; &lt;= &gt; &gt;=</code>、
+    論理は<code>and</code> / <code>or</code> / <code>not</code>。文字列は<code>+</code>でつなぎ、
+    内容で比較します。整数演算はチェック付きで、オーバーフローは巻き戻らず実行時に止まります。</p>
+    <pre class="code"><code>let count = 42
+let ratio = 1.5
+let label = &quot;items&quot;
+let ready = true
+print(count)
+print(ratio)
+print(label)
+print(ready)
+print(count + 8)
+print(label + &quot;!&quot;)
+print(ready and count &gt; 0)</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>action</h2>
+    <p>関数は<code>action</code>です。引数と戻り値の型は使い方と呼び出し側から推論されます。
+    引数の型が違えば、同じ名前のactionを複数定義できます（オーバーロード）。</p>
+    <pre class="code"><code>action add(a, b) {
+    return a + b
+}
+
+action fib(n) {
+    if n &lt; 2 {
+        return n
+    }
+    return fib(n - 1) + fib(n - 2)
+}
+
+action log(msg) {
+    print(msg)
+}
+action log(n) {
+    print(n + 1)
+}
+
+print(add(10, 20))
+print(fib(10))
+log(&quot;hello&quot;)
+log(41)</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>struct</h2>
+    <p>structは名前付きフィールドの集まりです。フィールドの型は<code>Int</code>、<code>Float</code>、
+    <code>String</code>、<code>Bool</code>、または別のstructです。structはヒープ値で参照カウントされ、
+    <code>let q = p</code>は同じブロックを指します。</p>
+    <pre class="code"><code>struct Point {
+    x: Int
+    y: Int
+}
+
+struct Player {
+    name: String
+    pos: Point
+    hp: Int
+}
+
+let p = Point { x: 10, y: 20 }
+print(p.x)
+p.x = 30
+let player = Player { name: &quot;hero&quot;, pos: p, hp: 100 }
+print(player.pos.x)
+print(player.name)</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>enumとmatch</h2>
+    <p>enumは閉じたバリアントの集まりで、バリアントはペイロード値を持てます。生成は常に
+    修飾付き（<code>Shape.Circle(2.0)</code>）で、<code>match</code>は全バリアントを
+    カバーするか、<code>_</code>ワイルドカードで終える必要があります。</p>
+    <pre class="code"><code>enum Shape {
+    Point
+    Circle(Float)
+    Rect(Float, Float)
+    Label(String)
+}
+
+var shape = Shape.Circle(2.0)
+print(shape)
+print(shape == Shape.Circle(2.0))
+match shape {
+    Point { print(&quot;point&quot;) }
+    Circle(r) { print(r) }
+    Rect(w, h) { print(w + h) }
+    Label(text) { print(text) }
+}</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>OptionとResult</h2>
+    <p><code>Option&lt;T&gt;</code>と<code>Result&lt;T, E&gt;</code>は通常のジェネリックenumとして
+    組み込まれています。不在や失敗はクラッシュではなく、<code>match</code>で処理する値です。
+    自前のジェネリックenumも同じように動きます。</p>
+    <pre class="code"><code>action load(ok) {
+    if ok {
+        return Result.Ok(&quot;data&quot;)
+    }
+    return Result.Err(&quot;missing&quot;)
+}
+
+match load(true) {
+    Ok(text) { print(text) }
+    Err(msg) { print(msg) }
+}
+match load(false) {
+    Ok(text) { print(text) }
+    Err(msg) { print(msg) }
+}
+print(Option.Some(1))
+var maybe = Option.Some(1)
+maybe = Option.None
+print(maybe)</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>配列とfor</h2>
+    <p>配列リテラルの要素は1つの型です。添字は境界チェック付きで、範囲外は
+    <code>file:line:col: index out of bounds</code>で止まります。<code>var xs = []</code>も使え、
+    要素型は最初の<code>append</code>から推論されます。<code>for item in items</code>で配列を回し、
+    <code>for item, i in items</code>と添字も取れます。<code>break</code>と<code>continue</code>は
+    <code>for</code>、<code>while</code>、<code>repeat</code>で使えます。</p>
+    <pre class="code"><code>let scores = [10, 20, 30]
+print(len(scores))
+print(scores[1])
+scores[0] = 99
+
+var xs = []
+append(xs, 42)
+print(xs[0])
+
+for s in scores {
+    print(s)
+}
+for s, i in scores {
+    if s == 20 {
+        continue
+    }
+    if i == 2 {
+        break
+    }
+    print(s)
+}</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>ループ</h2>
+    <p><code>while</code>は条件が成り立つ間繰り返し、<code>repeat n</code>は回数を数えて繰り返します。</p>
+    <pre class="code"><code>var i = 0
+while i &lt; 5 {
+    i = i + 1
+    if i == 3 {
+        continue
+    }
+    print(i)
+}
+repeat 2 {
+    print(&quot;again&quot;)
+}</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>文字列と組み込み関数</h2>
+    <p><code>substring(s, start, length)</code>と<code>char_at(s, i)</code>は<code>len(s)</code>と同じく
+    バイト単位で数え、止まる代わりに範囲内に収めます。<code>to_string(x)</code>は<code>print</code>と
+    同じ形で値を文字列にします。<code>parse_int</code> / <code>parse_float</code>はテキスト全体が
+    1つの数であることを要求し、それ以外は<code>0</code> / <code>0.0</code>として読みます。
+    ファイル（<code>save_text</code> / <code>load_text</code>）、日時（<code>now</code>、<code>today</code>）、
+    JSON（トップレベルキー）、HTTPの組み込み関数もあります。正確な規則と制限はREADMEを見てください。</p>
+    <pre class="code"><code>let s = &quot;hello world&quot;
+print(len(s))
+print(substring(s, 0, 5))
+print(char_at(s, 6))
+print(to_string(42))
+print(parse_int(&quot;123&quot;) + 1)
+print(parse_float(&quot;1.5&quot;) + 0.5)
+print(parse_int(&quot;nope&quot;))
+let parts = split(&quot;a,b,c&quot;, &quot;,&quot;)
+print(len(parts))
+print(parts[1])</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>宣言的UI</h2>
+    <p>UIプログラムは<code>app("Name") { ... }</code>1つで、<code>state</code>値と
+    ちょうど1つの<code>Window</code>を持ちます。UIはstateが変わるたびに再評価され、
+    実ネイティブウィンドウにコンパイルされます（LinuxはGTK。WindowsとApple Siliconの
+    ターゲットはありますが実ウィンドウは未検証、Intel MacのUIは非対応）。
+    コンポーネントには<code>Column</code>、<code>Row</code>、<code>Text</code>、<code>Button</code>、
+    <code>TextField</code>、<code>Checkbox</code>、<code>Tabs</code>、<code>Scroll</code>、
+    <code>ForEach</code>リストがあります。詳しくは<a href="ja-examples.html">サンプル</a>へ。</p>
+    <pre class="code"><code>app(&quot;Counter&quot;) {
+    state count = 0
+
+    Window {
+        title(&quot;Counter&quot;)
+        size(480, 320)
+
+        Column {
+            spacing(12)
+            padding(16)
+
+            Text(&quot;Hello, NEXA!&quot;)
+            Text(count)
+
+            Button(&quot;Increment&quot;) {
+                on_click {
+                    count = count + 1
+                }
+            }
+
+            Button(&quot;Reset&quot;) {
+                on_click {
+                    count = 0
+                }
+            }
+        }
+    }
+}</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>モジュールとパッケージ</h2>
+    <p><code>import "utils.nexa"</code>は読み込むファイルからの相対パスでファイルを読みます。
+    <code>import mylib</code>は<code>nexa.toml</code>に宣言されたパッケージを読み、
+    <code>nexa add</code>でキュレーションindex、git URL、ローカルパスから追加します。
+    公式パッケージ10個は<a href="ja.html">日本語トップ</a>と<a href="index.html#packages">英語トップ</a>にあります。</p>
+  </section>
+
+  <section class="section">
+    <h2>CLI</h2>
+    <pre class="code"><code>nexa new my_app        # create a project
+cd my_app
+nexa check             # syntax + semantic check, no binary
+nexa lint              # advisory warnings
+nexa build             # native binary (debug)
+nexa build --release   # optimized
+nexa build --verbose   # show everything the build does
+nexa build --target aarch64-apple-darwin   # cross-compile
+nexa run               # build and execute
+nexa run example.nexa  # single file, no project needed
+nexa test              # run tests in tests/
+nexa add arrays        # add a package from the index
+nexa search            # search the package index
+nexa --version</code></pre>
+    <p class="muted">ターゲット: <code>x86_64-linux-gnu</code>、<code>aarch64-linux-gnu</code>、
+    <code>x86_64-windows</code>、<code>x86_64-apple-darwin</code>、
+    <code>aarch64-apple-darwin</code>。実行時エラーは<code>file:line:col</code>を報告します。</p>
+  </section>
+
+</main>
+<footer>
+  <p><img class="footer-logo" src="nexa-mark.svg" alt=""> <a href="https://github.com/NEXA-New-Language">NEXA-New-Language</a> on GitHub &middot; NEXAは<a href="https://github.com/NEXA-New-Language/nexa/blob/main/LICENSE">MITライセンス</a>で公開されています。</p>
+  <p class="footer-links">
+    <a href="ja-tour.html">言語ツアー</a> &middot;
+    <a href="ja-examples.html">サンプル</a> &middot;
+    <a href="ja-install.html">インストール</a> &middot;
+    <a href="ja-studio.html">Studio</a> &middot;
+    <a href="ja-story.html">物語と設計思想</a> &middot;
+    <a href="ja-changelog.html">変更履歴</a> &middot;
+    <a href="tour.html">English</a> &middot;
+    <a href="https://qiita.com/NEXA-lang">Qiita</a> &middot;
+    <a href="https://zenn.dev/nexa_lang">Zenn</a> &middot;
+    <a href="https://dev.to/nexa_lang">dev.to</a>
+  </p>
+</footer>
+</body>
+</html>

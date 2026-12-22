@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXA Studio — NEXA</title>
+<meta name="description" content="NEXA Studio、NEXAのためのIDE。welcome画面、エディタ、ファイルツリー、別ウィンドウでのRun、組み込みv1.8.0コンパイラ。">
+<link rel="canonical" href="https://nexa-new-language.github.io/ja-studio.html">
+<link rel="alternate" hreflang="en" href="https://nexa-new-language.github.io/studio.html">
+<link rel="alternate" hreflang="ja" href="https://nexa-new-language.github.io/ja-studio.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="NEXA Studio — NEXA">
+<meta property="og:description" content="NEXA Studio、NEXAのためのIDE。welcome画面、エディタ、ファイルツリー、別ウィンドウでのRun、組み込みv1.8.0コンパイラ。">
+<meta property="og:url" content="https://nexa-new-language.github.io/ja-studio.html">
+<meta property="og:image" content="https://nexa-new-language.github.io/og-image.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NEXA Studio — NEXA">
+<meta name="twitter:description" content="NEXA Studio、NEXAのためのIDE。welcome画面、エディタ、ファイルツリー、別ウィンドウでのRun、組み込みv1.8.0コンパイラ。">
+<meta name="twitter:image" content="https://nexa-new-language.github.io/og-image.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="ja.html">
+    <img src="nexa-mark.svg" alt="" class="brand-logo">
+    <span>NEXA</span>
+  </a>
+  <nav class="nav-links">
+    <a href="ja-tour.html">言語ツアー</a>
+    <a href="ja-examples.html">サンプル</a>
+    <a href="ja-install.html">インストール</a>
+    <a href="playground.html">Playground</a>
+    <a href="ja-story.html">物語</a>
+    <a href="ja-changelog.html">変更履歴</a>
+    <a href="studio.html">English</a>
+    <a href="https://github.com/NEXA-New-Language/nexa">GitHub</a>
+  </nav>
+</header>
+<main>
+
+  <section class="section page-head">
+    <h1>NEXA Studio</h1>
+    <p class="section-intro">Tauriで作られた、NEXAのためのIDEです。英語優先のUI、
+    エディタとは別のwelcome画面、ファイルツリー、別ウィンドウでのRun。
+    組み込みコンパイラはv1.8.0に固定されています。ソース:
+    <a href="https://github.com/NEXA-New-Language/NEXA-Studio">GitHubのNEXA-Studio</a>（MIT）。</p>
+    <ul class="stat-chips">
+      <li><strong>v0.2.0</strong> Studio</li>
+      <li>組み込みコンパイラ <strong>v1.8.0</strong></li>
+      <li>EcosystemバンドルにLinux AppImage / deb / rpm</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>スクリーンショット</h2>
+    <div class="shots">
+      <figure class="shot">
+        <img src="screenshot-welcome.png" width="960" height="640" alt="NEXAロゴ、新規プロジェクトとプロジェクトを開く選択肢があるNEXA Studioのwelcomeウィンドウ" loading="lazy">
+        <figcaption>welcomeウィンドウ。新規プロジェクト、プロジェクトを開く、最近のプロジェクト、サンプル。
+        CIで撮影していて、単体の<code>nexa</code> CLIが入っていないためステータス行にそう表示されています。
+        checkとビルドが使うのは組み込みコンパイラです。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshot-editor.png" width="1280" height="800" alt="ファイルツリーとNEXAソースコードがあるNEXA Studioエディタ" loading="lazy">
+        <figcaption>エディタ。左にファイルツリー、中央にソース、ツールバーにcheckとRun。
+        これもCIで撮影しています。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>できること</h2>
+    <div class="grid">
+      <div class="card"><h3>welcome、それからエディタ</h3><p>プロジェクトを開く・作るためのシンプルなwelcome画面が、エディタ、Run出力、ターミナルとは別にあります。新規プロジェクトは空から始まります。デモコードはありません。</p></div>
+      <div class="card"><h3>ファイルツリーとエディタ</h3><p>プロジェクトファイルを見て、言語の文法を組み込んだ支援機能でNEXAソースを編集できます。</p></div>
+      <div class="card"><h3>Runは別ウィンドウ</h3><p>プログラムを実行すると出力がエディタとは別に開くので、コードと結果が同じ場所を取り合いません。</p></div>
+      <div class="card"><h3>組み込みコンパイラ</h3><p>v1.8.0コンパイラが組み込まれているので、別途インストールしなくてもcheckとビルドが動きます。単体コンパイラのCLIダウンロード経路もあります。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>入手</h2>
+    <p>Linux版Studioは<a href="https://github.com/NEXA-New-Language/.github/releases/tag/ecosystem-v1.8.0">Ecosystem 1.8.0バンドル</a>に
+    AppImage、deb、rpmとして入っていて、SHA-256チェックサム付きです。バンドルとコンパイラ単体
+    ダウンロードの関係は<a href="ja-install.html">インストール</a>を見てください。</p>
+    <h2>正直な制限</h2>
+    <ul class="limits">
+      <li>現在のビルドの実ウィンドウ使用、CLIダウンロード経路、Windows / Macビルドは実機未検証です。</li>
+      <li>上のスクリーンショットはデスクトップ機ではなく、Linux上のCIで撮影しています。</li>
+    </ul>
+  </section>
+
+</main>
+<footer>
+  <p><img class="footer-logo" src="nexa-mark.svg" alt=""> <a href="https://github.com/NEXA-New-Language">NEXA-New-Language</a> on GitHub &middot; NEXAは<a href="https://github.com/NEXA-New-Language/nexa/blob/main/LICENSE">MITライセンス</a>で公開されています。</p>
+  <p class="footer-links">
+    <a href="ja-tour.html">言語ツアー</a> &middot;
+    <a href="ja-examples.html">サンプル</a> &middot;
+    <a href="ja-install.html">インストール</a> &middot;
+    <a href="ja-studio.html">Studio</a> &middot;
+    <a href="ja-story.html">物語と設計思想</a> &middot;
+    <a href="ja-changelog.html">変更履歴</a> &middot;
+    <a href="studio.html">English</a> &middot;
+    <a href="https://qiita.com/NEXA-lang">Qiita</a> &middot;
+    <a href="https://zenn.dev/nexa_lang">Zenn</a> &middot;
+    <a href="https://dev.to/nexa_lang">dev.to</a>
+  </p>
+</footer>
+</body>
+</html>

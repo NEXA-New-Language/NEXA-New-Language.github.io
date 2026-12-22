@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物語と設計思想 — NEXA</title>
+<meta name="description" content="NEXAがどう作られたか。2026年9月の最初のコミットからの年表、設計思想、AIの関わり方をそのまま書いています。">
+<link rel="canonical" href="https://nexa-new-language.github.io/ja-story.html">
+<link rel="alternate" hreflang="en" href="https://nexa-new-language.github.io/story.html">
+<link rel="alternate" hreflang="ja" href="https://nexa-new-language.github.io/ja-story.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="物語と設計思想 — NEXA">
+<meta property="og:description" content="NEXAがどう作られたか。年表、設計思想、AIの関わり方をそのまま書いています。">
+<meta property="og:url" content="https://nexa-new-language.github.io/ja-story.html">
+<meta property="og:image" content="https://nexa-new-language.github.io/og-image.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="物語と設計思想 — NEXA">
+<meta name="twitter:description" content="NEXAがどう作られたか。年表、設計思想、AIの関わり方をそのまま書いています。">
+<meta name="twitter:image" content="https://nexa-new-language.github.io/og-image.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="ja.html">
+    <img src="nexa-mark.svg" alt="" class="brand-logo">
+    <span>NEXA</span>
+  </a>
+  <nav class="nav-links">
+    <a href="ja-tour.html">言語ツアー</a>
+    <a href="ja-examples.html">サンプル</a>
+    <a href="ja-install.html">インストール</a>
+    <a href="playground.html">Playground</a>
+    <a href="ja-story.html">物語</a>
+    <a href="ja-changelog.html">変更履歴</a>
+    <a href="story.html">English</a>
+    <a href="https://github.com/NEXA-New-Language/nexa">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="section page-head">
+    <h1>物語と設計思想</h1>
+    <p class="section-intro">NEXAは宣言的UIを持つ小さなネイティブ言語で、2026年9月から
+    公開の場で開発されています。このページには、どう作られたか、背後にある考え方、
+    そしてAIがどう関わっているかを記録しています。日付と数字は公開コミット履歴から取っています。</p>
+    <ul class="stat-chips">
+      <li><strong>90日</strong> の開発期間（これまで）</li>
+      <li><strong>121</strong> コミット（コンパイラリポジトリ）</li>
+      <li><strong>21</strong> リポジトリ（組織全体）</li>
+      <li><strong>7</strong> 回のコンパイラリリース</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>設計思想</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>小さい文法</h3>
+        <p>直感的で、シンプルで、実行が速い。覚えることは少なく、型注釈もセミコロンもなく、
+        プログラムはやることそのままに読めます。</p>
+      </div>
+      <div class="card">
+        <h3>意図で書いて、裏側も見える</h3>
+        <p>書きたいのは意図です。コンピュータが何をしているか見たくなったら、
+        <code>nexa build --verbose</code>で型推論、命令数、retain/releaseの挿入、
+        実際のコマンドまで全部見えます。</p>
+      </div>
+      <div class="card">
+        <h3>ライブラリは純NEXAで</h3>
+        <p>NEXAをCのリモコンにはしません。ライブラリは純NEXAに翻訳し、Cはランタイムの
+        内部の詳細に留めます。公式パッケージ10個はすべてNEXA自身で書かれています。</p>
+      </div>
+      <div class="card">
+        <h3>VMもGCも無い</h3>
+        <p>コンパイラはネイティブアセンブリを出します。メモリは参照カウントで管理し、
+        retain/releaseはコンパイラが挿入するので、片付けは決定的で、追跡型GCはありません。</p>
+      </div>
+      <div class="card">
+        <h3>セルフホスティングは証明であって、駆動要因ではない</h3>
+        <p>コンパイラをNEXAで書くのは到達すべき節目であって、言語を曲げる理由にはしません。
+        機能はまず利用者にとっての価値で正当化します。</p>
+      </div>
+      <div class="card">
+        <h3>制限はそのまま書く</h3>
+        <p>まだ動かないものは、動かないと書きます。このサイトでも、READMEでも、
+        リリースノートでも。未検証は未検証と言います。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>年表</h2>
+    <p class="section-intro">まず土台を約2か月かけて作り、その後に公開リリースと
+    エコシステムの整備が続きました。</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <p class="tl-date">2026-09-23</p>
+        <p>最初のコミット。アプリ、ゲーム、UI、2D/3Dグラフィックス、AIのための言語と
+        エコシステムを書いたREADMEだけがありました。射程は最初からありました。</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-11-08</p>
+        <p>lexer、parser、AST、診断を実装。</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-11-09</p>
+        <p>x86-64ネイティブコード生成と単体ELFバイナリ生成、文法全機能のネイティブ実装、
+        プロジェクトシステム1.0（CLI、manifest、lockfile）が完成。</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-11-28</p>
+        <p>AIをペアプログラミングの相手とする開発が始まります（下記参照）。
+        UI 1.0コンパイラが入り、<strong>v1.0.0</strong>をLinux x86-64向けにリリース。</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-11-29</p>
+        <p>AArch64、Windows x86-64、Intel Macの各バックエンドを追加。<strong>v1.1.0</strong>リリース。
+        組織、文法ドキュメント、Ncodeのリポジトリ開始。</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-11-30</p>
+        <p>Tauri製IDE、NEXA Studio開始。</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-12-01</p>
+        <p>このウェブサイト、demoリポジトリ、ecosystemリリース基盤を開始。</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-12-10</p>
+        <p>Apple Siliconネイティブターゲット。<strong>v1.3.0</strong>リリース。VS Code拡張開始。</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-12-11</p>
+        <p>UIをWindowsとApple Siliconへ。<strong>v1.5.0</strong>リリース。</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-12-12</p>
+        <p>UI 1.6（ForEach、ファイル保存/読込、条件描画、Tabs、Scroll、スタイリング）と
+        パッケージシステム。git依存＋キュレーションindex、<code>nexa add</code> / <code>nexa search</code>。
+        <strong>v1.6.0</strong>リリース。</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-12-18</p>
+        <p>堅牢化。弱点修正、致命的バグ修正、CI、attestationsとSBOM整備。
+        <strong>v1.7.0</strong>リリース。</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-12-19</p>
+        <p>参照カウントのリーク修正、網羅的な<code>match</code>を持つenum。</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-12-20</p>
+        <p>純NEXAパッケージ8個を公開し、indexが2個から10個に。</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-12-21</p>
+        <p>基礎builtin、<code>break</code>/<code>continue</code>/<code>for</code>、
+        実行時エラーの位置表示、ペイロード付きenumと<code>Option</code>/<code>Result</code>、
+        ビルドログ。<strong>v1.8.0</strong>とecosystem 1.8.0をリリース。</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026-12-22</p>
+        <p>最適化スライス1をマージ。関数呼び出しのたびにプログラム全体のフレームを
+        ゼロ埋めしていたのを、必要なヒープ型スロットだけに絞りました。
+        大きいプログラムでは同じコードが0.448秒から0.0148秒になりました。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>AIの関わり方</h2>
+    <p>構想と言語コア（lexer、parser、x86-64コード生成、プロジェクトシステム）は
+    2026年9月から11月にかけて作られました。2026-11-28からは、AI（Muse）を
+    ペアプログラミングの相手として開発しています。UIコンパイラ以降の実装の多くは
+    AIと一緒に書き、設計、方向付け、レビュー、リリース判断は人間が行っています。</p>
+    <p class="muted">公開履歴のコミット作者は全期間を通じて人間のアカウントなので、
+    ここに明示しています。</p>
+  </section>
+
+  <section class="section">
+    <h2>正直な制限</h2>
+    <ul class="limits">
+      <li>WindowsとApple Siliconの実ウィンドウは実機未検証です。実実行の検証は主にx86-64 Linuxです。</li>
+      <li>HTTP組み込み関数はシステムの<code>curl</code>を使います。</li>
+      <li>JSONはトップレベルキーのみです。</li>
+      <li>参照カウントの循環はリークします。循環回収はありません。</li>
+      <li>配列操作はまだ最小限です（組み込みは主に<code>append</code>と<code>len</code>。arraysパッケージが補います）。</li>
+      <li>Intel MacはUIプログラム非対応です。ARM WindowsはPrism変換経由のみです。</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p><img class="footer-logo" src="nexa-mark.svg" alt=""> <a href="https://github.com/NEXA-New-Language">NEXA-New-Language</a> on GitHub &middot; NEXAは<a href="https://github.com/NEXA-New-Language/nexa/blob/main/LICENSE">MITライセンス</a>で公開されています。</p>
+  <p class="footer-links">
+    <a href="ja-tour.html">言語ツアー</a> &middot;
+    <a href="ja-examples.html">サンプル</a> &middot;
+    <a href="ja-install.html">インストール</a> &middot;
+    <a href="ja-studio.html">Studio</a> &middot;
+    <a href="ja-story.html">物語と設計思想</a> &middot;
+    <a href="ja-changelog.html">変更履歴</a> &middot;
+    <a href="story.html">English</a> &middot;
+    <a href="https://qiita.com/NEXA-lang">Qiita</a> &middot;
+    <a href="https://zenn.dev/nexa_lang">Zenn</a> &middot;
+    <a href="https://dev.to/nexa_lang">dev.to</a>
+  </p>
+</footer>
+</body>
+</html>

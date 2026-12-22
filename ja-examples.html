@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サンプル — NEXA</title>
+<meta name="description" content="NEXAのサンプルプログラム。コンパイラリポジトリのUIカウンタ、フォーム、電卓と、コマンドラインプログラムです。">
+<link rel="canonical" href="https://nexa-new-language.github.io/ja-examples.html">
+<link rel="alternate" hreflang="en" href="https://nexa-new-language.github.io/examples.html">
+<link rel="alternate" hreflang="ja" href="https://nexa-new-language.github.io/ja-examples.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="サンプル — NEXA">
+<meta property="og:description" content="NEXAのサンプルプログラム。コンパイラリポジトリのUIカウンタ、フォーム、電卓と、コマンドラインプログラムです。">
+<meta property="og:url" content="https://nexa-new-language.github.io/ja-examples.html">
+<meta property="og:image" content="https://nexa-new-language.github.io/og-image.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="サンプル — NEXA">
+<meta name="twitter:description" content="NEXAのサンプルプログラム。コンパイラリポジトリのUIカウンタ、フォーム、電卓と、コマンドラインプログラムです。">
+<meta name="twitter:image" content="https://nexa-new-language.github.io/og-image.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="ja.html">
+    <img src="nexa-mark.svg" alt="" class="brand-logo">
+    <span>NEXA</span>
+  </a>
+  <nav class="nav-links">
+    <a href="ja-tour.html">言語ツアー</a>
+    <a href="ja-examples.html">サンプル</a>
+    <a href="ja-install.html">インストール</a>
+    <a href="playground.html">Playground</a>
+    <a href="ja-story.html">物語</a>
+    <a href="ja-changelog.html">変更履歴</a>
+    <a href="examples.html">English</a>
+    <a href="https://github.com/NEXA-New-Language/nexa">GitHub</a>
+  </nav>
+</header>
+<main>
+
+  <section class="section page-head">
+    <h1>サンプル</h1>
+    <p class="section-intro">コンパイラリポジトリの<code>examples/</code>にあるプログラムを、
+    そのまま載せています。UIサンプル3つはすべてv1.8.0コンパイラで<code>nexa check</code>を通り、
+    カウンタは仮想ディスプレイ上の実GTKウィンドウで描画しました（x86-64 Linux）。
+    これらのUIプログラム自体のスクリーンショットはまだこのページに無く、今はコードがサンプルです。
+    （Studio自体の写真は<a href="ja-studio.html">Studioページ</a>にあります。）
+    全ソース: <a href="https://github.com/NEXA-New-Language/nexa/tree/main/examples">GitHubのexamples/</a>。</p>
+  </section>
+
+  <section class="section">
+    <h2>カウンタ — stateとボタン</h2>
+    <p>最小のUIプログラムです。<code>state</code>値1つ、それに追随するテキスト、
+    <code>on_click</code>ハンドラでstateを変えるボタン2つ。</p>
+    <pre class="code"><code>app(&quot;Counter&quot;) {
+    state count = 0
+
+    Window {
+        title(&quot;Counter&quot;)
+        size(480, 320)
+
+        Column {
+            spacing(12)
+            padding(16)
+
+            Text(&quot;Hello, NEXA!&quot;)
+            Text(count)
+
+            Button(&quot;Increment&quot;) {
+                on_click {
+                    count = count + 1
+                }
+            }
+
+            Button(&quot;Reset&quot;) {
+                on_click {
+                    count = 0
+                }
+            }
+        }
+    }
+}</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>フォーム — テキストフィールド、チェックボックス、レイアウト</h2>
+    <p>stateに結び付いた<code>TextField</code>と<code>Checkbox</code>、<code>Row</code> /
+    <code>Column</code>レイアウト、スタイリングした<code>Container</code>、
+    <code>Spacer</code> / <code>Divider</code> / <code>Image</code>。</p>
+    <pre class="code"><code>app(&quot;Form&quot;) {
+    state name = &quot;NEXA&quot;
+    state checked = false
+    state score = 1.5
+
+    Window {
+        title(&quot;Form&quot;)
+        size(400, 300)
+
+        Column {
+            spacing(8)
+            padding(20)
+
+            Row {
+                spacing(4)
+
+                Text(&quot;Name:&quot;)
+                Text(name)
+            }
+
+            TextField(name) {
+                on_change(value) {
+                    name = value
+                }
+            }
+
+            Checkbox(checked) {
+                on_change(value) {
+                    checked = value
+                }
+            }
+
+            Text(checked)
+            Text(score)
+
+            Container {
+                background(&quot;#1E90FF&quot;)
+                align(&quot;center&quot;)
+
+                Text(&quot;Welcome&quot;)
+            }
+
+            Spacer
+            Divider
+            Image(&quot;logo.png&quot;)
+        }
+    }
+}</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>電卓 — 大きめの状態機械</h2>
+    <p>state値4つとボタングリッドで、キーごとに同じハンドラパターンが繰り返されます。
+    省略して載せています。全257行のソースはリポジトリにあります。</p>
+    <pre class="code"><code>app(&quot;Calculator&quot;) {
+    state display = 0
+    state stored = 0
+    state op = &quot;&quot;
+    state fresh = true
+
+    Window {
+        title(&quot;Calculator&quot;)
+        size(320, 420)
+
+        Column {
+            spacing(8)
+            padding(16)
+
+            Text(display)
+
+            Row {
+                spacing(8)
+
+                Button(&quot;7&quot;) {
+                    on_click {
+                        if fresh {
+                            display = 7
+                            fresh = false
+                        } else {
+                            display = display * 10 + 7
+                        }
+                    }
+                }
+
+                Button(&quot;8&quot;) {
+                    on_click {
+                        if fresh {
+                            display = 8
+                            fresh = false
+                        } else {
+                            display = display * 10 + 8
+                        }
+                    }
+                }
+    // ... (257 lines in total; the rest is the same pattern
+    //      for the other digit and operator buttons)
+}</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>コマンドラインプログラム</h2>
+    <p>すべてのNEXAプログラムにウィンドウがあるわけではありません。これはリポジトリの
+    <code>example.nexa</code>で、<code>nexa run example.nexa</code>で実行します。</p>
+    <pre class="code"><code>let name = &quot;NEXA&quot;
+var score = 100
+
+action greet(target) {
+    print(&quot;Hello &quot; + target)
+}
+
+if score &gt;= 100 {
+    greet(name)
+}</code></pre>
+    <p>fib、enum、Option/Result、配列、文字列など、コマンドラインのプログラムは
+    <a href="ja-tour.html">言語ツアー</a>にもあります。インストールなしで試すなら
+    <a href="playground.html">Playground</a>（JavaScriptによるサブセット、英語ページ）か、
+    実コンパイラが動く<a href="https://colab.research.google.com/github/NEXA-New-Language/nexa-demo/blob/main/try-nexa.ipynb">Colab</a>をどうぞ。</p>
+  </section>
+
+</main>
+<footer>
+  <p><img class="footer-logo" src="nexa-mark.svg" alt=""> <a href="https://github.com/NEXA-New-Language">NEXA-New-Language</a> on GitHub &middot; NEXAは<a href="https://github.com/NEXA-New-Language/nexa/blob/main/LICENSE">MITライセンス</a>で公開されています。</p>
+  <p class="footer-links">
+    <a href="ja-tour.html">言語ツアー</a> &middot;
+    <a href="ja-examples.html">サンプル</a> &middot;
+    <a href="ja-install.html">インストール</a> &middot;
+    <a href="ja-studio.html">Studio</a> &middot;
+    <a href="ja-story.html">物語と設計思想</a> &middot;
+    <a href="ja-changelog.html">変更履歴</a> &middot;
+    <a href="examples.html">English</a> &middot;
+    <a href="https://qiita.com/NEXA-lang">Qiita</a> &middot;
+    <a href="https://zenn.dev/nexa_lang">Zenn</a> &middot;
+    <a href="https://dev.to/nexa_lang">dev.to</a>
+  </p>
+</footer>
+</body>
+</html>

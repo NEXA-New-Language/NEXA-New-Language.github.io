@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>変更履歴 — NEXA</title>
+<meta name="description" content="NEXAのv1.0.0からv1.8.0までのリリースとEcosystemバンドル。日付と変更内容です。">
+<link rel="canonical" href="https://nexa-new-language.github.io/ja-changelog.html">
+<link rel="alternate" hreflang="en" href="https://nexa-new-language.github.io/changelog.html">
+<link rel="alternate" hreflang="ja" href="https://nexa-new-language.github.io/ja-changelog.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="変更履歴 — NEXA">
+<meta property="og:description" content="NEXAのv1.0.0からv1.8.0までのリリースとEcosystemバンドル。日付と変更内容です。">
+<meta property="og:url" content="https://nexa-new-language.github.io/ja-changelog.html">
+<meta property="og:image" content="https://nexa-new-language.github.io/og-image.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="変更履歴 — NEXA">
+<meta name="twitter:description" content="NEXAのv1.0.0からv1.8.0までのリリースとEcosystemバンドル。日付と変更内容です。">
+<meta name="twitter:image" content="https://nexa-new-language.github.io/og-image.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="ja.html">
+    <img src="nexa-mark.svg" alt="" class="brand-logo">
+    <span>NEXA</span>
+  </a>
+  <nav class="nav-links">
+    <a href="ja-tour.html">言語ツアー</a>
+    <a href="ja-examples.html">サンプル</a>
+    <a href="ja-install.html">インストール</a>
+    <a href="playground.html">Playground</a>
+    <a href="ja-story.html">物語</a>
+    <a href="ja-changelog.html">変更履歴</a>
+    <a href="changelog.html">English</a>
+    <a href="https://github.com/NEXA-New-Language/nexa">GitHub</a>
+  </nav>
+</header>
+<main>
+
+  <section class="section page-head">
+    <h1>変更履歴</h1>
+    <p class="section-intro">コンパイラのv1.0.0からv1.8.0までのリリースと、Ecosystemバンドルです。
+    日付はJSTで、公開リリース履歴から取っています。各バージョンはGitHubリリースへリンクしていて、
+    アーカイブとチェックサムはそこにあります。v1.8の後は小刻みに進みます。
+    マイナーバージョンごとに機能1つ、修正はパッチです。</p>
+  </section>
+  <section class="section">
+    <div class="timeline">
+    <div class="tl-item"><p class="tl-date">2026-12-21</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.8.0">v1.8.0</a></strong></p>
+    <ul class="limits"><li>基礎builtin: <code>substring</code>、<code>char_at</code>、<code>to_string</code>、<code>parse_int</code> / <code>parse_float</code>。</li><li><code>break</code> / <code>continue</code> / <code>for</code>ループ。</li><li>enumペイロード、ジェネリックenum、組み込み<code>Option</code> / <code>Result</code>。</li><li>実行時エラーが<code>file:line:col</code>を報告。未定義actionにはdid-you-mean提案。</li><li>ビルドログは要約が既定で、<code>--verbose</code>でビルドの全過程。</li><li>SBOM、ビルドattestation、Immutable Releases付きの初リリース。</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-12-21</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/.github/releases/tag/ecosystem-v1.8.0">ecosystem-v1.8.0</a></strong></p>
+    <ul class="limits"><li>5ターゲット分のコンパイラに加え、NEXA StudioとNcode（Linux AppImage / deb / rpm）。チェックサム付き。</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-12-22</p>
+    <p><strong>v1.8.0の後（未リリース）</strong></p>
+    <ul class="limits"><li>最適化: 関数呼び出しがプログラム全体のフレームをゼロ埋めしなくなり、必要なヒープ型スロットだけになりました。呼び出しの多い大きいプログラムは最大で約30倍速くなります。<a href="index.html#benchmarks">Performance</a>（英語）参照。</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-12-18</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.7.0">v1.7.0</a></strong></p>
+    <ul class="limits"><li>パッケージシステム: git依存＋キュレーションindex（<code>nexa add</code> / <code>nexa search</code>）、lockfileがコミットSHAを固定。</li><li>空配列推論（<code>var xs = []</code>）、datetimeとJSONのbuiltin、ヘッダ付きHTTP builtin。</li><li>致命的バグ修正とリポジトリ堅牢化（CI、dependency review、attestation準備）。</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-12-12</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.6.0">v1.6.0</a></strong></p>
+    <ul class="limits"><li>UI: <code>ForEach</code>リスト、条件描画、Tabs、Scroll、スタイリング、ファイル保存/読込。</li><li>パッケージシステムの土台と最初のindexパッケージ（math、strings）。</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-12-11</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.5.0">v1.5.0</a></strong></p>
+    <ul class="limits"><li>UIプログラムがWindows x86-64とApple Silicon Macをターゲットに（実ウィンドウは未検証）。</li><li><code>nexa check</code>が最初の1つだけでなく全エラーを報告。</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-12-10</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.3.0">v1.3.0</a></strong></p>
+    <ul class="limits"><li>Apple Siliconネイティブターゲットと<code>--target</code>クロスコンパイル（v1.2はこのリリースに畳み込み）。</li><li>VS Code拡張開始。</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-11-29</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.1.0">v1.1.0</a></strong></p>
+    <ul class="limits"><li>ARM Linux、Windows x86-64、Intel Macバックエンド。4ターゲットに。</li><li>モジュール（<code>import</code>）、オーバーロード、struct、配列。</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-11-28</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.0.0">v1.0.0</a></strong></p>
+    <ul class="limits"><li>初リリース: UI 1.0コンパイラ、電卓サンプル、チェック付き演算、Linux x86-64。</li><li>言語コア（lexer、parser、x86-64コード生成、プロジェクトシステム）はこのリリースより前の2026年9月〜11月に作られました。<a href="ja-story.html">物語ページ</a>参照。</li></ul></div>
+    </div>
+    <p class="muted">v1.2とv1.4は単独リリースがなく、次のバージョンに畳み込まれました。
+    Ecosystemバンドル: <a href="https://github.com/NEXA-New-Language/.github/releases">全Ecosystemリリース</a>。</p>
+  </section>
+
+</main>
+<footer>
+  <p><img class="footer-logo" src="nexa-mark.svg" alt=""> <a href="https://github.com/NEXA-New-Language">NEXA-New-Language</a> on GitHub &middot; NEXAは<a href="https://github.com/NEXA-New-Language/nexa/blob/main/LICENSE">MITライセンス</a>で公開されています。</p>
+  <p class="footer-links">
+    <a href="ja-tour.html">言語ツアー</a> &middot;
+    <a href="ja-examples.html">サンプル</a> &middot;
+    <a href="ja-install.html">インストール</a> &middot;
+    <a href="ja-studio.html">Studio</a> &middot;
+    <a href="ja-story.html">物語と設計思想</a> &middot;
+    <a href="ja-changelog.html">変更履歴</a> &middot;
+    <a href="changelog.html">English</a> &middot;
+    <a href="https://qiita.com/NEXA-lang">Qiita</a> &middot;
+    <a href="https://zenn.dev/nexa_lang">Zenn</a> &middot;
+    <a href="https://dev.to/nexa_lang">dev.to</a>
+  </p>
+</footer>
+</body>
+</html>

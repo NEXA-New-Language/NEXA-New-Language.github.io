@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>インストール — NEXA</title>
+<meta name="description" content="NEXA v1.8.0をLinux、Windows、macOSにインストール。ビルド済みアーカイブ、Ecosystemバンドル、install.sh、ソースからのビルド。">
+<link rel="canonical" href="https://nexa-new-language.github.io/ja-install.html">
+<link rel="alternate" hreflang="en" href="https://nexa-new-language.github.io/install.html">
+<link rel="alternate" hreflang="ja" href="https://nexa-new-language.github.io/ja-install.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXA">
+<meta property="og:title" content="インストール — NEXA">
+<meta property="og:description" content="NEXA v1.8.0をLinux、Windows、macOSにインストール。ビルド済みアーカイブ、Ecosystemバンドル、install.sh、ソースからのビルド。">
+<meta property="og:url" content="https://nexa-new-language.github.io/ja-install.html">
+<meta property="og:image" content="https://nexa-new-language.github.io/og-image.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="インストール — NEXA">
+<meta name="twitter:description" content="NEXA v1.8.0をLinux、Windows、macOSにインストール。ビルド済みアーカイブ、Ecosystemバンドル、install.sh、ソースからのビルド。">
+<meta name="twitter:image" content="https://nexa-new-language.github.io/og-image.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="ja.html">
+    <img src="nexa-mark.svg" alt="" class="brand-logo">
+    <span>NEXA</span>
+  </a>
+  <nav class="nav-links">
+    <a href="ja-tour.html">言語ツアー</a>
+    <a href="ja-examples.html">サンプル</a>
+    <a href="ja-install.html">インストール</a>
+    <a href="playground.html">Playground</a>
+    <a href="ja-story.html">物語</a>
+    <a href="ja-changelog.html">変更履歴</a>
+    <a href="install.html">English</a>
+    <a href="https://github.com/NEXA-New-Language/nexa">GitHub</a>
+  </nav>
+</header>
+<main>
+
+  <section class="section page-head">
+    <h1>インストール</h1>
+    <p class="section-intro">現在のリリース: <strong>v1.8.0</strong>（2026-12-21）。
+    5ターゲット分のビルド済みコンパイラが公開されていて、各アーカイブにSHA-256チェックサム、
+    さらにSBOMとビルドattestationが付きます。ダウンロード:
+    <a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.8.0">コンパイラリリース</a> ·
+    <a href="https://github.com/NEXA-New-Language/.github/releases/tag/ecosystem-v1.8.0">Ecosystem 1.8.0バンドル</a>（Linux）。</p>
+  </section>
+
+  <section class="section">
+    <h2>Linux x86-64（推奨経路）</h2>
+    <p>コンパイラリポジトリのチェックアウトから<code>install.sh</code>を実行すると、最新リリースを
+    ダウンロードし、SHA-256チェックサムを検証して、<code>nexa</code>を
+    <code>~/.cargo/bin</code>にインストールします。ビルド済みバイナリが無ければソースからビルドします。</p>
+    <pre class="code"><code>./install.sh
+nexa --version</code></pre>
+    <p>バージョン固定は<code>NEXA_VERSION=1.8.0 ./install.sh</code>、
+    <code>./install.sh --from-source</code>は常にソースからビルドします（Rust 1.85+とCツールチェーンが必要）。
+    またはリリースページから<code>nexa-1.8.0-x86_64-linux.tar.gz</code>を直接取って、
+    バイナリをPATHに置いてください。</p>
+    <p><strong>Ecosystemバンドル</strong>はLinux向けの全部入りダウンロードで、5ターゲット分の
+    コンパイラに加え、<a href="ja-studio.html">NEXA Studio</a>とNcodeがAppImage / deb / rpmで入ります。
+    すべてチェックサム付きです。IDEが欲しければこちら、言語だけならコンパイラアーカイブ単体をどうぞ。</p>
+  </section>
+
+  <section class="section">
+    <h2>ARM Linux</h2>
+    <p><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.8.0">リリースページ</a>から
+    <code>nexa-1.8.0-aarch64-linux.tar.gz</code>をダウンロードし、<code>.sha256</code>を検証して展開し、
+    <code>nexa</code>をPATHに置いてください。<code>install.sh</code>は現在Linux x86-64ビルドだけを
+    ダウンロードします。UIプログラムはARM Linuxに対応していますが、実実行の検証は主にx86-64 Linuxで、
+    ARMはQEMUテストでカバーしています。</p>
+  </section>
+
+  <section class="section">
+    <h2>Windows x86-64</h2>
+    <p><code>nexa-1.8.0-x86_64-windows.zip</code>をダウンロードし、チェックサムを検証して展開し、
+    フォルダをPATHに追加してください。コンパイルにはアセンブルとリンク用のCツールチェーン（MinGW）が必要です。
+    UIプログラムはv1.5からWindowsをターゲットにしていますが、実Windowsウィンドウは実機未検証で、
+    ヘッドレス検証のみです。ARM Windowsはネイティブターゲットではなく、x86-64バイナリが
+    Prism変換経由で動きます。</p>
+  </section>
+
+  <section class="section">
+    <h2>macOS — IntelとApple Silicon</h2>
+    <p><code>nexa-1.8.0-x86_64-macos.tar.gz</code>（Intel）または
+    <code>nexa-1.8.0-aarch64-macos.tar.gz</code>（Apple Silicon）をダウンロードし、チェックサムを検証して展開し、
+    <code>nexa</code>をPATHに置いてください。バイナリはコード署名されていないため、初回実行時に
+    macOSが警告することがあります。UIプログラムはApple Siliconをターゲットにしていますが
+    実Macウィンドウは未検証で、Intel MacはUIプログラム非対応です。</p>
+  </section>
+
+  <section class="section">
+    <h2>ソースから</h2>
+    <pre class="code"><code>cargo install --git https://github.com/NEXA-New-Language/nexa --locked nexa
+nexa --version</code></pre>
+    <p>Rust 1.85以降と<code>cc</code>が必要です。自分のプログラムをビルドするにも、
+    マシン上にCツールチェーン（アセンブラとリンカ）が必要です。</p>
+  </section>
+
+  <section class="section">
+    <h2>インストールの確認</h2>
+    <pre class="code"><code>nexa --version     # nexa 1.8.0 ...
+nexa new hello
+cd hello
+nexa run</code></pre>
+    <p class="muted">インストールなしでも試せます。<a href="playground.html">Playground</a>（英語ページ）は
+    ブラウザでサブセットが動き、<a href="https://colab.research.google.com/github/NEXA-New-Language/nexa-demo/blob/main/try-nexa.ipynb">Colab</a>は
+    実コンパイラが動きます。</p>
+  </section>
+
+</main>
+<footer>
+  <p><img class="footer-logo" src="nexa-mark.svg" alt=""> <a href="https://github.com/NEXA-New-Language">NEXA-New-Language</a> on GitHub &middot; NEXAは<a href="https://github.com/NEXA-New-Language/nexa/blob/main/LICENSE">MITライセンス</a>で公開されています。</p>
+  <p class="footer-links">
+    <a href="ja-tour.html">言語ツアー</a> &middot;
+    <a href="ja-examples.html">サンプル</a> &middot;
+    <a href="ja-install.html">インストール</a> &middot;
+    <a href="ja-studio.html">Studio</a> &middot;
+    <a href="ja-story.html">物語と設計思想</a> &middot;
+    <a href="ja-changelog.html">変更履歴</a> &middot;
+    <a href="install.html">English</a> &middot;
+    <a href="https://qiita.com/NEXA-lang">Qiita</a> &middot;
+    <a href="https://zenn.dev/nexa_lang">Zenn</a> &middot;
+    <a href="https://dev.to/nexa_lang">dev.to</a>
+  </p>
+</footer>
+</body>
+</html>
