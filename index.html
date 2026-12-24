@@ -113,8 +113,9 @@
       <div class="card">
         <h3>Packages &amp; builtins <span class="muted">(v1.8)</span></h3>
         <p><code>nexa add</code> installs packages from git or the curated index.
-10 official packages, all pure NEXA: math, strings, arrays, random,
-easing, vec, color, date, noise, and collections. Empty arrays
+18 official packages, all pure NEXA: math, strings, arrays, random,
+easing, vec, color, date, noise, collections, format, csv, config,
+stats, geometry, pathfind, units, and validate. Empty arrays
 (<code>var xs = []</code>), datetime, JSON, and HTTP builtins with
 header/auth support are built in. v1.8 adds <code>substring</code>,
 <code>char_at</code>, <code>to_string</code>, and
@@ -170,7 +171,7 @@ absence and failure as values you handle, not crashes.</p>
 
   <section id="packages" class="section">
     <h2>Packages</h2>
-    <p class="section-intro">10 official packages, all written in pure NEXA — libraries are translated
+    <p class="section-intro">18 official packages, all written in pure NEXA — libraries are translated
     into NEXA rather than bound to C. Install from the curated index with
     <code>nexa add &lt;name&gt;</code>, or search with <code>nexa search</code>.</p>
     <pre class="code"><code><span class="c-com">$ </span>nexa add arrays
@@ -186,6 +187,14 @@ absence and failure as values you handle, not crashes.</p>
       <div class="card"><h3>date</h3><p>Proleptic Gregorian calendar: leap years, days between dates, weekday, add days.</p></div>
       <div class="card"><h3>noise</h3><p>Seeded value noise in 1D/2D with fbm octaves, normalized to [0, 1).</p></div>
       <div class="card"><h3>collections</h3><p>Stack, queue, and set on plain arrays, Int and String variants.</p></div>
+      <div class="card"><h3>format</h3><p>Fixed decimals, thousands separators, money, byte sizes, durations, percents.</p></div>
+      <div class="card"><h3>csv</h3><p>CSV parse and stringify: quoted fields, embedded commas and newlines, CRLF.</p></div>
+      <div class="card"><h3>config</h3><p>key=value config text with sections and typed getters with fallbacks.</p></div>
+      <div class="card"><h3>stats</h3><p>Mean, median, variance, standard deviation, percentiles, correlation, regression.</p></div>
+      <div class="card"><h3>geometry</h3><p>2D points, rectangles, and circles: distance, containment, overlap tests.</p></div>
+      <div class="card"><h3>pathfind</h3><p>Shortest path on a grid map with walls, start, and goal (BFS).</p></div>
+      <div class="card"><h3>units</h3><p>Temperature, length, weight, data size, time, speed, and volume conversions.</p></div>
+      <div class="card"><h3>validate</h3><p>Form-input checks: email, URL, numbers, length, password strength, IPv4.</p></div>
     </div>
   </section>
 
@@ -215,8 +224,9 @@ absence and failure as values you handle, not crashes.</p>
       </a>
       <a class="card card-link" href="https://github.com/NEXA-New-Language/nexa-index">
         <h3>Packages</h3>
-        <p>10 official pure-NEXA packages — math, strings, arrays, random,
-  easing, vec, color, date, noise, collections. Install with
+        <p>18 official pure-NEXA packages — math, strings, arrays, random,
+  easing, vec, color, date, noise, collections, format, csv, config,
+  stats, geometry, pathfind, units, validate. Install with
   <code>nexa add arrays</code>.</p>
       </a>
       <a class="card card-link" href="https://github.com/NEXA-New-Language/.github/releases/tag/ecosystem-v1.8.0">
