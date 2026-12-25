@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install — NEXA</title>
-<meta name="description" content="Install NEXA v1.8.0 on Linux, Windows, or macOS: prebuilt archives, the Ecosystem bundle, install.sh, and building from source.">
+<meta name="description" content="Install NEXA v1.9.1 on Linux, Windows, or macOS: prebuilt archives, the Ecosystem bundle, install.sh, and building from source.">
 <link rel="canonical" href="https://nexa-new-language.github.io/install.html">
 <link rel="alternate" hreflang="en" href="https://nexa-new-language.github.io/install.html">
 <link rel="alternate" hreflang="ja" href="https://nexa-new-language.github.io/ja-install.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NEXA">
 <meta property="og:title" content="Install — NEXA">
-<meta property="og:description" content="Install NEXA v1.8.0 on Linux, Windows, or macOS: prebuilt archives, the Ecosystem bundle, install.sh, and building from source.">
+<meta property="og:description" content="Install NEXA v1.9.1 on Linux, Windows, or macOS: prebuilt archives, the Ecosystem bundle, install.sh, and building from source.">
 <meta property="og:url" content="https://nexa-new-language.github.io/install.html">
 <meta property="og:image" content="https://nexa-new-language.github.io/og-image.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Install — NEXA">
-<meta name="twitter:description" content="Install NEXA v1.8.0 on Linux, Windows, or macOS: prebuilt archives, the Ecosystem bundle, install.sh, and building from source.">
+<meta name="twitter:description" content="Install NEXA v1.9.1 on Linux, Windows, or macOS: prebuilt archives, the Ecosystem bundle, install.sh, and building from source.">
 <meta name="twitter:image" content="https://nexa-new-language.github.io/og-image.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -43,11 +43,11 @@
 
   <section class="section page-head">
     <h1>Install</h1>
-    <p class="section-intro">Current release: <strong>v1.8.0</strong> (2026-12-21).
+    <p class="section-intro">Current release: <strong>v1.9.1</strong> (2026-12-25).
     Prebuilt compilers are published for five targets, each archive with a SHA-256 checksum,
     plus an SBOM and build attestations. Downloads:
-    <a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.8.0">compiler release</a> ·
-    <a href="https://github.com/NEXA-New-Language/.github/releases/tag/ecosystem-v1.8.0">Ecosystem 1.8.0 bundle</a> (Linux).</p>
+    <a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.9.1">compiler release</a> ·
+    <a href="https://github.com/NEXA-New-Language/.github/releases/tag/ecosystem-v1.9.1">Ecosystem 1.9.1 bundle</a> (Linux).</p>
   </section>
 
   <section class="section">
@@ -57,9 +57,9 @@
     <code>~/.cargo/bin</code>. If no prebuilt binary is available it builds from source.</p>
     <pre class="code"><code>./install.sh
 nexa --version</code></pre>
-    <p>Pin a version with <code>NEXA_VERSION=1.8.0 ./install.sh</code>;
+    <p>Pin a version with <code>NEXA_VERSION=1.9.1 ./install.sh</code>;
     <code>./install.sh --from-source</code> always builds from source (needs Rust 1.85+ and a
-    C toolchain). Or take <code>nexa-1.8.0-x86_64-linux.tar.gz</code> from the release page
+    C toolchain). Or take <code>nexa-1.9.1-x86_64-linux.tar.gz</code> from the release page
     directly and put the binary on your PATH.</p>
     <p>The <strong>Ecosystem bundle</strong> is the Linux all-in-one download: the compiler for
     five targets plus <a href="studio.html">NEXA Studio</a> and Ncode as AppImage / deb / rpm,
@@ -69,8 +69,8 @@ nexa --version</code></pre>
 
   <section class="section">
     <h2>ARM Linux</h2>
-    <p>Download <code>nexa-1.8.0-aarch64-linux.tar.gz</code> from the
-    <a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.8.0">release page</a>,
+    <p>Download <code>nexa-1.9.1-aarch64-linux.tar.gz</code> from the
+    <a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.9.1">release page</a>,
     verify the <code>.sha256</code>, unpack, and put <code>nexa</code> on your PATH.
     <code>install.sh</code> currently downloads only the Linux x86-64 build.
     UI programs are supported on ARM Linux; most real execution is verified on x86-64 Linux,
@@ -79,7 +79,7 @@ nexa --version</code></pre>
 
   <section class="section">
     <h2>Windows x86-64</h2>
-    <p>Download <code>nexa-1.8.0-x86_64-windows.zip</code>, verify the checksum, unpack, and add
+    <p>Download <code>nexa-1.9.1-x86_64-windows.zip</code>, verify the checksum, unpack, and add
     the folder to your PATH. Compiling needs a C toolchain (MinGW) for assembling and linking.
     UI programs target Windows since v1.5, but real Windows windows are not yet verified on real
     hardware — headless-verified only. ARM Windows is not a native target; x86-64 binaries run
@@ -88,8 +88,8 @@ nexa --version</code></pre>
 
   <section class="section">
     <h2>macOS — Intel and Apple Silicon</h2>
-    <p>Download <code>nexa-1.8.0-x86_64-macos.tar.gz</code> (Intel) or
-    <code>nexa-1.8.0-aarch64-macos.tar.gz</code> (Apple Silicon), verify the checksum, unpack,
+    <p>Download <code>nexa-1.9.1-x86_64-macos.tar.gz</code> (Intel) or
+    <code>nexa-1.9.1-aarch64-macos.tar.gz</code> (Apple Silicon), verify the checksum, unpack,
     and put <code>nexa</code> on your PATH. Binaries are not code-signed; macOS may warn on
     first run. UI programs target Apple Silicon but real Mac windows are not yet verified;
     Intel Mac does not support UI programs.</p>
@@ -105,7 +105,7 @@ nexa --version</code></pre>
 
   <section class="section">
     <h2>Verify the install</h2>
-    <pre class="code"><code>nexa --version     # nexa 1.8.0 ...
+    <pre class="code"><code>nexa --version     # nexa 1.9.1 ...
 nexa new hello
 cd hello
 nexa run</code></pre>

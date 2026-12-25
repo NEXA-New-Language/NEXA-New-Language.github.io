@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog — NEXA</title>
-<meta name="description" content="NEXA releases v1.0.0 to v1.8.0 and Ecosystem bundles, with dates and what changed.">
+<meta name="description" content="NEXA releases v1.0.0 to v1.9.1 and Ecosystem bundles, with dates and what changed.">
 <link rel="canonical" href="https://nexa-new-language.github.io/changelog.html">
 <link rel="alternate" hreflang="en" href="https://nexa-new-language.github.io/changelog.html">
 <link rel="alternate" hreflang="ja" href="https://nexa-new-language.github.io/ja-changelog.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NEXA">
 <meta property="og:title" content="Changelog — NEXA">
-<meta property="og:description" content="NEXA releases v1.0.0 to v1.8.0 and Ecosystem bundles, with dates and what changed.">
+<meta property="og:description" content="NEXA releases v1.0.0 to v1.9.1 and Ecosystem bundles, with dates and what changed.">
 <meta property="og:url" content="https://nexa-new-language.github.io/changelog.html">
 <meta property="og:image" content="https://nexa-new-language.github.io/og-image.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Changelog — NEXA">
-<meta name="twitter:description" content="NEXA releases v1.0.0 to v1.8.0 and Ecosystem bundles, with dates and what changed.">
+<meta name="twitter:description" content="NEXA releases v1.0.0 to v1.9.1 and Ecosystem bundles, with dates and what changed.">
 <meta name="twitter:image" content="https://nexa-new-language.github.io/og-image.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -43,22 +43,28 @@
 
   <section class="section page-head">
     <h1>Changelog</h1>
-    <p class="section-intro">Compiler releases from v1.0.0 to v1.8.0, plus the Ecosystem bundles.
+    <p class="section-intro">Compiler releases from v1.0.0 to v1.9.1, plus the Ecosystem bundles.
     Dates are JST, from the public release history. Each version links to its GitHub release,
     where the archives and checksums live. After v1.8, releases move in smaller steps:
     one feature per minor version, fixes as patches.</p>
   </section>
   <section class="section">
     <div class="timeline">
+    <div class="tl-item"><p class="tl-date">2026-12-25</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.9.1">v1.9.1</a></strong></p>
+    <ul class="limits"><li>Checkbox can show its own label: <code>Checkbox("Agree to terms", checked)</code>. The one-argument form is unchanged.</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-12-25</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.9.0">v1.9.0</a></strong></p>
+    <ul class="limits"><li>Optimization: function calls no longer zero the whole program's frame — only the heap-typed slots that need it. Practical programs: a 60,000-entry ledger 97 ms &rarr; 17 ms, the same with 8 packages loaded 306 ms &rarr; 17 ms, a game update loop 2012 ms &rarr; 250 ms; see <a href="index.html#benchmarks">Performance</a>.</li><li>The 18 official packages moved into one monorepo, <a href="https://github.com/NEXA-New-Language/nexa-packages">nexa-packages</a>; <code>nexa add</code> works the same, and the new index needs v1.9.0 or later.</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-12-25</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/.github/releases/tag/ecosystem-v1.9.1">ecosystem-v1.9.1</a></strong></p>
+    <ul class="limits"><li>Compiler for five targets plus NEXA Studio and Ncode (Linux AppImage / deb / rpm), with checksums.</li></ul></div>
     <div class="tl-item"><p class="tl-date">2026-12-21</p>
     <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.8.0">v1.8.0</a></strong></p>
     <ul class="limits"><li>Foundation builtins: <code>substring</code>, <code>char_at</code>, <code>to_string</code>, <code>parse_int</code> / <code>parse_float</code>.</li><li><code>break</code> / <code>continue</code> / <code>for</code> loops.</li><li>Enum payloads, generic enums, built-in <code>Option</code> / <code>Result</code>.</li><li>Runtime errors report <code>file:line:col</code>; undefined actions get a did-you-mean suggestion.</li><li>Build log summary by default, <code>--verbose</code> for everything the build does.</li><li>First release with SBOM, build attestations, and Immutable Releases.</li></ul></div>
     <div class="tl-item"><p class="tl-date">2026-12-21</p>
     <p><strong><a href="https://github.com/NEXA-New-Language/.github/releases/tag/ecosystem-v1.8.0">ecosystem-v1.8.0</a></strong></p>
     <ul class="limits"><li>Compiler for five targets plus NEXA Studio and Ncode (Linux AppImage / deb / rpm), with checksums.</li></ul></div>
-    <div class="tl-item"><p class="tl-date">2026-12-22</p>
-    <p><strong>After v1.8.0 (unreleased)</strong></p>
-    <ul class="limits"><li>Optimization: function calls no longer zero the whole program's frame — only the heap-typed slots that need it. Large programs with many calls run up to about 30&times; faster; see <a href="index.html#benchmarks">Performance</a>.</li></ul></div>
     <div class="tl-item"><p class="tl-date">2026-12-18</p>
     <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.7.0">v1.7.0</a></strong></p>
     <ul class="limits"><li>Package system: git dependencies plus a curated index (<code>nexa add</code> / <code>nexa search</code>), lockfile pinning commit SHAs.</li><li>Empty-array inference (<code>var xs = []</code>), datetime and JSON builtins, HTTP builtins with headers.</li><li>Critical bug fixes and repository hardening (CI, dependency review, attestations prepared).</li></ul></div>

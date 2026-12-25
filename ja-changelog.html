@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>変更履歴 — NEXA</title>
-<meta name="description" content="NEXAのv1.0.0からv1.8.0までのリリースとEcosystemバンドル。日付と変更内容です。">
+<meta name="description" content="NEXAのv1.0.0からv1.9.1までのリリースとEcosystemバンドル。日付と変更内容です。">
 <link rel="canonical" href="https://nexa-new-language.github.io/ja-changelog.html">
 <link rel="alternate" hreflang="en" href="https://nexa-new-language.github.io/changelog.html">
 <link rel="alternate" hreflang="ja" href="https://nexa-new-language.github.io/ja-changelog.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NEXA">
 <meta property="og:title" content="変更履歴 — NEXA">
-<meta property="og:description" content="NEXAのv1.0.0からv1.8.0までのリリースとEcosystemバンドル。日付と変更内容です。">
+<meta property="og:description" content="NEXAのv1.0.0からv1.9.1までのリリースとEcosystemバンドル。日付と変更内容です。">
 <meta property="og:url" content="https://nexa-new-language.github.io/ja-changelog.html">
 <meta property="og:image" content="https://nexa-new-language.github.io/og-image.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="変更履歴 — NEXA">
-<meta name="twitter:description" content="NEXAのv1.0.0からv1.8.0までのリリースとEcosystemバンドル。日付と変更内容です。">
+<meta name="twitter:description" content="NEXAのv1.0.0からv1.9.1までのリリースとEcosystemバンドル。日付と変更内容です。">
 <meta name="twitter:image" content="https://nexa-new-language.github.io/og-image.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -43,22 +43,28 @@
 
   <section class="section page-head">
     <h1>変更履歴</h1>
-    <p class="section-intro">コンパイラのv1.0.0からv1.8.0までのリリースと、Ecosystemバンドルです。
+    <p class="section-intro">コンパイラのv1.0.0からv1.9.1までのリリースと、Ecosystemバンドルです。
     日付はJSTで、公開リリース履歴から取っています。各バージョンはGitHubリリースへリンクしていて、
     アーカイブとチェックサムはそこにあります。v1.8の後は小刻みに進みます。
     マイナーバージョンごとに機能1つ、修正はパッチです。</p>
   </section>
   <section class="section">
     <div class="timeline">
+    <div class="tl-item"><p class="tl-date">2026-12-25</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.9.1">v1.9.1</a></strong></p>
+    <ul class="limits"><li>Checkboxに自分のラベルを表示できるようになりました: <code>Checkbox("同意する", checked)</code>。引数1つの形はそのままです。</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-12-25</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.9.0">v1.9.0</a></strong></p>
+    <ul class="limits"><li>最適化: 関数呼び出しがプログラム全体のフレームをゼロ埋めしなくなり、必要なヒープ型スロットだけになりました。実用形の実測では、家計簿6万件の集計・整形が97ms→17ms、パッケージ8個読み込み込みで306ms→17ms、ゲーム更新（500体×300フレーム）が2012ms→250msです。<a href="index.html#benchmarks">Performance</a>（英語）参照。</li><li>公式18パッケージが1つのモノレポ<a href="https://github.com/NEXA-New-Language/nexa-packages">nexa-packages</a>にまとまりました。<code>nexa add</code>の使い方は同じで、新しいindexにはv1.9.0以降が必要です。</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-12-25</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/.github/releases/tag/ecosystem-v1.9.1">ecosystem-v1.9.1</a></strong></p>
+    <ul class="limits"><li>5ターゲット分のコンパイラに加え、NEXA StudioとNcode（Linux AppImage / deb / rpm）。チェックサム付き。</li></ul></div>
     <div class="tl-item"><p class="tl-date">2026-12-21</p>
     <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.8.0">v1.8.0</a></strong></p>
     <ul class="limits"><li>基礎builtin: <code>substring</code>、<code>char_at</code>、<code>to_string</code>、<code>parse_int</code> / <code>parse_float</code>。</li><li><code>break</code> / <code>continue</code> / <code>for</code>ループ。</li><li>enumペイロード、ジェネリックenum、組み込み<code>Option</code> / <code>Result</code>。</li><li>実行時エラーが<code>file:line:col</code>を報告。未定義actionにはdid-you-mean提案。</li><li>ビルドログは要約が既定で、<code>--verbose</code>でビルドの全過程。</li><li>SBOM、ビルドattestation、Immutable Releases付きの初リリース。</li></ul></div>
     <div class="tl-item"><p class="tl-date">2026-12-21</p>
     <p><strong><a href="https://github.com/NEXA-New-Language/.github/releases/tag/ecosystem-v1.8.0">ecosystem-v1.8.0</a></strong></p>
     <ul class="limits"><li>5ターゲット分のコンパイラに加え、NEXA StudioとNcode（Linux AppImage / deb / rpm）。チェックサム付き。</li></ul></div>
-    <div class="tl-item"><p class="tl-date">2026-12-22</p>
-    <p><strong>v1.8.0の後（未リリース）</strong></p>
-    <ul class="limits"><li>最適化: 関数呼び出しがプログラム全体のフレームをゼロ埋めしなくなり、必要なヒープ型スロットだけになりました。呼び出しの多い大きいプログラムは最大で約30倍速くなります。<a href="index.html#benchmarks">Performance</a>（英語）参照。</li></ul></div>
     <div class="tl-item"><p class="tl-date">2026-12-18</p>
     <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.7.0">v1.7.0</a></strong></p>
     <ul class="limits"><li>パッケージシステム: git依存＋キュレーションindex（<code>nexa add</code> / <code>nexa search</code>）、lockfileがコミットSHAを固定。</li><li>空配列推論（<code>var xs = []</code>）、datetimeとJSONのbuiltin、ヘッダ付きHTTP builtin。</li><li>致命的バグ修正とリポジトリ堅牢化（CI、dependency review、attestation準備）。</li></ul></div>

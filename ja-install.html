@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>インストール — NEXA</title>
-<meta name="description" content="NEXA v1.8.0をLinux、Windows、macOSにインストール。ビルド済みアーカイブ、Ecosystemバンドル、install.sh、ソースからのビルド。">
+<meta name="description" content="NEXA v1.9.1をLinux、Windows、macOSにインストール。ビルド済みアーカイブ、Ecosystemバンドル、install.sh、ソースからのビルド。">
 <link rel="canonical" href="https://nexa-new-language.github.io/ja-install.html">
 <link rel="alternate" hreflang="en" href="https://nexa-new-language.github.io/install.html">
 <link rel="alternate" hreflang="ja" href="https://nexa-new-language.github.io/ja-install.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NEXA">
 <meta property="og:title" content="インストール — NEXA">
-<meta property="og:description" content="NEXA v1.8.0をLinux、Windows、macOSにインストール。ビルド済みアーカイブ、Ecosystemバンドル、install.sh、ソースからのビルド。">
+<meta property="og:description" content="NEXA v1.9.1をLinux、Windows、macOSにインストール。ビルド済みアーカイブ、Ecosystemバンドル、install.sh、ソースからのビルド。">
 <meta property="og:url" content="https://nexa-new-language.github.io/ja-install.html">
 <meta property="og:image" content="https://nexa-new-language.github.io/og-image.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="インストール — NEXA">
-<meta name="twitter:description" content="NEXA v1.8.0をLinux、Windows、macOSにインストール。ビルド済みアーカイブ、Ecosystemバンドル、install.sh、ソースからのビルド。">
+<meta name="twitter:description" content="NEXA v1.9.1をLinux、Windows、macOSにインストール。ビルド済みアーカイブ、Ecosystemバンドル、install.sh、ソースからのビルド。">
 <meta name="twitter:image" content="https://nexa-new-language.github.io/og-image.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -43,11 +43,11 @@
 
   <section class="section page-head">
     <h1>インストール</h1>
-    <p class="section-intro">現在のリリース: <strong>v1.8.0</strong>（2026-12-21）。
+    <p class="section-intro">現在のリリース: <strong>v1.9.1</strong>（2026-12-25）。
     5ターゲット分のビルド済みコンパイラが公開されていて、各アーカイブにSHA-256チェックサム、
     さらにSBOMとビルドattestationが付きます。ダウンロード:
-    <a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.8.0">コンパイラリリース</a> ·
-    <a href="https://github.com/NEXA-New-Language/.github/releases/tag/ecosystem-v1.8.0">Ecosystem 1.8.0バンドル</a>（Linux）。</p>
+    <a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.9.1">コンパイラリリース</a> ·
+    <a href="https://github.com/NEXA-New-Language/.github/releases/tag/ecosystem-v1.9.1">Ecosystem 1.9.1バンドル</a>（Linux）。</p>
   </section>
 
   <section class="section">
@@ -57,9 +57,9 @@
     <code>~/.cargo/bin</code>にインストールします。ビルド済みバイナリが無ければソースからビルドします。</p>
     <pre class="code"><code>./install.sh
 nexa --version</code></pre>
-    <p>バージョン固定は<code>NEXA_VERSION=1.8.0 ./install.sh</code>、
+    <p>バージョン固定は<code>NEXA_VERSION=1.9.1 ./install.sh</code>、
     <code>./install.sh --from-source</code>は常にソースからビルドします（Rust 1.85+とCツールチェーンが必要）。
-    またはリリースページから<code>nexa-1.8.0-x86_64-linux.tar.gz</code>を直接取って、
+    またはリリースページから<code>nexa-1.9.1-x86_64-linux.tar.gz</code>を直接取って、
     バイナリをPATHに置いてください。</p>
     <p><strong>Ecosystemバンドル</strong>はLinux向けの全部入りダウンロードで、5ターゲット分の
     コンパイラに加え、<a href="ja-studio.html">NEXA Studio</a>とNcodeがAppImage / deb / rpmで入ります。
@@ -68,8 +68,8 @@ nexa --version</code></pre>
 
   <section class="section">
     <h2>ARM Linux</h2>
-    <p><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.8.0">リリースページ</a>から
-    <code>nexa-1.8.0-aarch64-linux.tar.gz</code>をダウンロードし、<code>.sha256</code>を検証して展開し、
+    <p><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.9.1">リリースページ</a>から
+    <code>nexa-1.9.1-aarch64-linux.tar.gz</code>をダウンロードし、<code>.sha256</code>を検証して展開し、
     <code>nexa</code>をPATHに置いてください。<code>install.sh</code>は現在Linux x86-64ビルドだけを
     ダウンロードします。UIプログラムはARM Linuxに対応していますが、実実行の検証は主にx86-64 Linuxで、
     ARMはQEMUテストでカバーしています。</p>
@@ -77,7 +77,7 @@ nexa --version</code></pre>
 
   <section class="section">
     <h2>Windows x86-64</h2>
-    <p><code>nexa-1.8.0-x86_64-windows.zip</code>をダウンロードし、チェックサムを検証して展開し、
+    <p><code>nexa-1.9.1-x86_64-windows.zip</code>をダウンロードし、チェックサムを検証して展開し、
     フォルダをPATHに追加してください。コンパイルにはアセンブルとリンク用のCツールチェーン（MinGW）が必要です。
     UIプログラムはv1.5からWindowsをターゲットにしていますが、実Windowsウィンドウは実機未検証で、
     ヘッドレス検証のみです。ARM Windowsはネイティブターゲットではなく、x86-64バイナリが
@@ -86,8 +86,8 @@ nexa --version</code></pre>
 
   <section class="section">
     <h2>macOS — IntelとApple Silicon</h2>
-    <p><code>nexa-1.8.0-x86_64-macos.tar.gz</code>（Intel）または
-    <code>nexa-1.8.0-aarch64-macos.tar.gz</code>（Apple Silicon）をダウンロードし、チェックサムを検証して展開し、
+    <p><code>nexa-1.9.1-x86_64-macos.tar.gz</code>（Intel）または
+    <code>nexa-1.9.1-aarch64-macos.tar.gz</code>（Apple Silicon）をダウンロードし、チェックサムを検証して展開し、
     <code>nexa</code>をPATHに置いてください。バイナリはコード署名されていないため、初回実行時に
     macOSが警告することがあります。UIプログラムはApple Siliconをターゲットにしていますが
     実Macウィンドウは未検証で、Intel MacはUIプログラム非対応です。</p>
@@ -103,7 +103,7 @@ nexa --version</code></pre>
 
   <section class="section">
     <h2>インストールの確認</h2>
-    <pre class="code"><code>nexa --version     # nexa 1.8.0 ...
+    <pre class="code"><code>nexa --version     # nexa 1.9.1 ...
 nexa new hello
 cd hello
 nexa run</code></pre>
