@@ -307,28 +307,29 @@ print(parts[1])</code></pre>
   <section class="section">
     <h2>Modules and packages</h2>
     <p><code>import "utils.nexa"</code> loads a file relative to the importing file.
-    <code>import mylib</code> loads a package declared in <code>nexa.toml</code>, added with
-    <code>nexa add</code> from the curated index, a git URL, or a local path. The 18 official
+    <code>import mylib</code> loads a package declared in <code>ilico.toml</code>, added with
+    <code>ilico add</code> from the curated index, a git URL, or a local path. The 18 official
     packages live in the <a href="https://github.com/NEXA-New-Language/nexa-packages">nexa-packages</a>
     monorepo and are listed on the <a href="index.html#packages">front page</a>.</p>
   </section>
 
   <section class="section">
     <h2>CLI</h2>
-    <pre class="code"><code>nexa new my_app        # create a project
+    <pre class="code"><code>ilico new my_app        # create a project
 cd my_app
-nexa check             # syntax + semantic check, no binary
-nexa lint              # advisory warnings
-nexa build             # native binary (debug)
-nexa build --release   # optimized
-nexa build --verbose   # show everything the build does
-nexa build --target aarch64-apple-darwin   # cross-compile
-nexa run               # build and execute
-nexa run example.nexa  # single file, no project needed
-nexa test              # run tests in tests/
-nexa add arrays        # add a package from the index
-nexa search            # search the package index
-nexa --version</code></pre>
+ilico check            # syntax + semantic check, no binary
+ilico lint             # advisory warnings
+ilico build            # native binary (debug)
+ilico build --release  # optimized
+ilico build --verbose  # show everything the build does
+ilico build --target aarch64-apple-darwin  # cross-compile
+ilico run              # build and execute
+ilico run example.nexa # single file, no project needed
+ilico test             # run tests in tests/
+ilico add arrays       # add a package from the index
+ilico search           # search the package index
+ilico --version</code></pre>
+    <p class="muted">v2.0.0 renames the command: <code>nexa</code> is now <code>ilico</code>, and <code>nexa.toml</code> / <code>nexa.lock</code> are now <code>ilico.toml</code> / <code>ilico.lock</code> — rename those files; the old names are not read. The language is still NEXA and source files are still <code>.nexa</code>.</p>
     <p class="muted">Targets: <code>x86_64-linux-gnu</code>, <code>aarch64-linux-gnu</code>,
     <code>x86_64-windows</code>, <code>x86_64-apple-darwin</code>,
     <code>aarch64-apple-darwin</code>. Runtime errors report <code>file:line:col</code>.</p>

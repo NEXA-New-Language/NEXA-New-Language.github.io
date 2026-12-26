@@ -305,27 +305,28 @@ print(parts[1])</code></pre>
   <section class="section">
     <h2>モジュールとパッケージ</h2>
     <p><code>import "utils.nexa"</code>は読み込むファイルからの相対パスでファイルを読みます。
-    <code>import mylib</code>は<code>nexa.toml</code>に宣言されたパッケージを読み、
-    <code>nexa add</code>でキュレーションindex、git URL、ローカルパスから追加します。
+    <code>import mylib</code>は<code>ilico.toml</code>に宣言されたパッケージを読み、
+    <code>ilico add</code>でキュレーションindex、git URL、ローカルパスから追加します。
     公式パッケージ18個は<a href="https://github.com/NEXA-New-Language/nexa-packages">nexa-packages</a>モノレポにあり、一覧は<a href="ja.html">日本語トップ</a>と<a href="index.html#packages">英語トップ</a>にあります。</p>
   </section>
 
   <section class="section">
     <h2>CLI</h2>
-    <pre class="code"><code>nexa new my_app        # create a project
+    <pre class="code"><code>ilico new my_app        # create a project
 cd my_app
-nexa check             # syntax + semantic check, no binary
-nexa lint              # advisory warnings
-nexa build             # native binary (debug)
-nexa build --release   # optimized
-nexa build --verbose   # show everything the build does
-nexa build --target aarch64-apple-darwin   # cross-compile
-nexa run               # build and execute
-nexa run example.nexa  # single file, no project needed
-nexa test              # run tests in tests/
-nexa add arrays        # add a package from the index
-nexa search            # search the package index
-nexa --version</code></pre>
+ilico check            # syntax + semantic check, no binary
+ilico lint             # advisory warnings
+ilico build            # native binary (debug)
+ilico build --release  # optimized
+ilico build --verbose  # show everything the build does
+ilico build --target aarch64-apple-darwin  # cross-compile
+ilico run              # build and execute
+ilico run example.nexa # single file, no project needed
+ilico test             # run tests in tests/
+ilico add arrays       # add a package from the index
+ilico search           # search the package index
+ilico --version</code></pre>
+    <p class="muted">v2.0.0でコマンド名が変わりました。<code>nexa</code>は<code>ilico</code>に、<code>nexa.toml</code> / <code>nexa.lock</code>は<code>ilico.toml</code> / <code>ilico.lock</code>になりました。ファイル名を変更してください。旧名は読まれません。言語名はNEXAのまま、ソースは<code>.nexa</code>のままです。</p>
     <p class="muted">ターゲット: <code>x86_64-linux-gnu</code>、<code>aarch64-linux-gnu</code>、
     <code>x86_64-windows</code>、<code>x86_64-apple-darwin</code>、
     <code>aarch64-apple-darwin</code>。実行時エラーは<code>file:line:col</code>を報告します。</p>

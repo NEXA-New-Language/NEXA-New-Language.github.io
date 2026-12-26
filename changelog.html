@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog — NEXA</title>
-<meta name="description" content="NEXA releases v1.0.0 to v1.9.1 and Ecosystem bundles, with dates and what changed.">
+<meta name="description" content="NEXA releases v1.0.0 to v2.0.0 and Ecosystem bundles, with dates and what changed.">
 <link rel="canonical" href="https://nexa-new-language.github.io/changelog.html">
 <link rel="alternate" hreflang="en" href="https://nexa-new-language.github.io/changelog.html">
 <link rel="alternate" hreflang="ja" href="https://nexa-new-language.github.io/ja-changelog.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NEXA">
 <meta property="og:title" content="Changelog — NEXA">
-<meta property="og:description" content="NEXA releases v1.0.0 to v1.9.1 and Ecosystem bundles, with dates and what changed.">
+<meta property="og:description" content="NEXA releases v1.0.0 to v2.0.0 and Ecosystem bundles, with dates and what changed.">
 <meta property="og:url" content="https://nexa-new-language.github.io/changelog.html">
 <meta property="og:image" content="https://nexa-new-language.github.io/og-image.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Changelog — NEXA">
-<meta name="twitter:description" content="NEXA releases v1.0.0 to v1.9.1 and Ecosystem bundles, with dates and what changed.">
+<meta name="twitter:description" content="NEXA releases v1.0.0 to v2.0.0 and Ecosystem bundles, with dates and what changed.">
 <meta name="twitter:image" content="https://nexa-new-language.github.io/og-image.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -43,13 +43,19 @@
 
   <section class="section page-head">
     <h1>Changelog</h1>
-    <p class="section-intro">Compiler releases from v1.0.0 to v1.9.1, plus the Ecosystem bundles.
+    <p class="section-intro">Compiler releases from v1.0.0 to v2.0.0, plus the Ecosystem bundles.
     Dates are JST, from the public release history. Each version links to its GitHub release,
     where the archives and checksums live. After v1.8, releases move in smaller steps:
     one feature per minor version, fixes as patches.</p>
   </section>
   <section class="section">
     <div class="timeline">
+    <div class="tl-item"><p class="tl-date">2026-12-26</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v2.0.0">v2.0.0</a></strong></p>
+    <ul class="limits"><li>The command is renamed: <code>nexa</code> is now <code>ilico</code> (<code>ilico new</code>, <code>ilico run</code>, <code>ilico add</code>, ...). There is no <code>nexa</code> alias.</li><li>Project files are renamed: <code>nexa.toml</code> &rarr; <code>ilico.toml</code> and <code>nexa.lock</code> &rarr; <code>ilico.lock</code>. Rename them; the old names are not read.</li><li>Release archives are now named <code>ilico-2.0.0-&lt;target&gt;.*</code>.</li><li>The language is still NEXA, source files are still <code>.nexa</code>, and this site and the GitHub organization keep their names.</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-12-26</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/.github/releases/tag/ecosystem-v2.0.0">ecosystem-v2.0.0</a></strong></p>
+    <ul class="limits"><li>Compiler (<code>ilico</code>) for five targets plus NEXA Studio and Ncode (Linux AppImage / deb / rpm), with checksums.</li></ul></div>
     <div class="tl-item"><p class="tl-date">2026-12-25</p>
     <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.9.1">v1.9.1</a></strong></p>
     <ul class="limits"><li>Checkbox can show its own label: <code>Checkbox("Agree to terms", checked)</code>. The one-argument form is unchanged.</li></ul></div>

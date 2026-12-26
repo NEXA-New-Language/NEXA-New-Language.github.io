@@ -45,7 +45,7 @@
     <h1>NEXA</h1>
     <p class="section-intro">宣言的UIを持つ、小さく速いネイティブ言語です。VMもGCもなく、
     1つの言語から5つのネイティブターゲット（x86-64 Linux、ARM Linux、Windows x86-64、
-    Intel Mac、Apple Silicon Mac）へコンパイルします。現在のリリースは <strong>v1.9.1</strong>（2026-12-25）。</p>
+    Intel Mac、Apple Silicon Mac）へコンパイルします。現在のリリースは <strong>v2.0.0</strong>（2026-12-26）。</p>
     <ul class="stat-chips">
       <li><strong>約0.28秒</strong> ビルド（素数カウンタ、実測）</li>
       <li><strong>VMなし・GCなし</strong></li>
@@ -55,7 +55,7 @@
     <div class="hero-buttons" style="justify-content:flex-start">
       <a class="btn btn-primary" href="playground.html">ブラウザで試す</a>
       <a class="btn" href="ja-install.html">インストール</a>
-      <a class="btn" href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.9.1">v1.9.1 ダウンロード</a>
+      <a class="btn" href="https://github.com/NEXA-New-Language/nexa/releases/tag/v2.0.0">v2.0.0 ダウンロード</a>
       <a class="btn" href="index.html">English</a>
     </div>
   </section>
@@ -67,7 +67,7 @@
       <div class="card"><h3>ネイティブ実行</h3><p>インタプリタもバイトコードVMもなく、コンパイラがネイティブアセンブリを出して実バイナリにリンクします。メモリは参照カウントで管理します。</p></div>
       <div class="card"><h3>宣言的UI</h3><p><code>app("Counter") { ... }</code> が実ウィンドウになります。リスト、タブ、スクロール、スタイリング、ファイル保存が組み込みです。</p></div>
       <div class="card"><h3>enumとOption/Result</h3><p>ペイロード付きenum、網羅的な<code>match</code>、組み込みの<code>Option</code>/<code>Result</code>。不在や失敗はクラッシュではなく、処理する値です。</p></div>
-      <div class="card"><h3>裏側も見える</h3><p>実行時エラーは<code>file:line:col</code>を出し、<code>nexa build --verbose</code>でビルドの全過程が見えます。</p></div>
+      <div class="card"><h3>裏側も見える</h3><p>実行時エラーは<code>file:line:col</code>を出し、<code>ilico build --verbose</code>でビルドの全過程が見えます。</p></div>
       <div class="card"><h3>純NEXAライブラリ</h3><p>公式パッケージ18個はすべて純NEXA製で、<a href="https://github.com/NEXA-New-Language/nexa-packages">nexa-packages</a>モノレポにまとまっています。ライブラリはCにバインドするのではなく、NEXAに翻訳します。</p></div>
     </div>
     <figure class="shot showcase-shot">
@@ -104,10 +104,11 @@ print(limit)</code></pre>
     インストールなしで試すなら<a href="playground.html">playground</a>（JavaScriptによるサブセット）か、
     実コンパイラが動く<a href="https://colab.research.google.com/github/NEXA-New-Language/nexa-demo/blob/main/try-nexa.ipynb">Colab</a>をどうぞ。</p>
     <pre class="code"><code>./install.sh
-nexa --version
-nexa new hello
+ilico --version
+ilico new hello
 cd hello
-nexa run</code></pre>
+ilico run</code></pre>
+    <p class="muted">v2.0.0でコマンド名が変わりました。<code>nexa</code>は<code>ilico</code>に、<code>nexa.toml</code> / <code>nexa.lock</code>は<code>ilico.toml</code> / <code>ilico.lock</code>になりました。ファイル名を変更してください。旧名は読まれません。言語名はNEXAのまま、ソースは<code>.nexa</code>のままです。</p>
   </section>
 
   <section class="section">

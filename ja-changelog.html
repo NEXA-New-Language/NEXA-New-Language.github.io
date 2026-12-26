@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>変更履歴 — NEXA</title>
-<meta name="description" content="NEXAのv1.0.0からv1.9.1までのリリースとEcosystemバンドル。日付と変更内容です。">
+<meta name="description" content="NEXAのv1.0.0からv2.0.0までのリリースとEcosystemバンドル。日付と変更内容です。">
 <link rel="canonical" href="https://nexa-new-language.github.io/ja-changelog.html">
 <link rel="alternate" hreflang="en" href="https://nexa-new-language.github.io/changelog.html">
 <link rel="alternate" hreflang="ja" href="https://nexa-new-language.github.io/ja-changelog.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NEXA">
 <meta property="og:title" content="変更履歴 — NEXA">
-<meta property="og:description" content="NEXAのv1.0.0からv1.9.1までのリリースとEcosystemバンドル。日付と変更内容です。">
+<meta property="og:description" content="NEXAのv1.0.0からv2.0.0までのリリースとEcosystemバンドル。日付と変更内容です。">
 <meta property="og:url" content="https://nexa-new-language.github.io/ja-changelog.html">
 <meta property="og:image" content="https://nexa-new-language.github.io/og-image.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="変更履歴 — NEXA">
-<meta name="twitter:description" content="NEXAのv1.0.0からv1.9.1までのリリースとEcosystemバンドル。日付と変更内容です。">
+<meta name="twitter:description" content="NEXAのv1.0.0からv2.0.0までのリリースとEcosystemバンドル。日付と変更内容です。">
 <meta name="twitter:image" content="https://nexa-new-language.github.io/og-image.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -43,13 +43,19 @@
 
   <section class="section page-head">
     <h1>変更履歴</h1>
-    <p class="section-intro">コンパイラのv1.0.0からv1.9.1までのリリースと、Ecosystemバンドルです。
+    <p class="section-intro">コンパイラのv1.0.0からv2.0.0までのリリースと、Ecosystemバンドルです。
     日付はJSTで、公開リリース履歴から取っています。各バージョンはGitHubリリースへリンクしていて、
     アーカイブとチェックサムはそこにあります。v1.8の後は小刻みに進みます。
     マイナーバージョンごとに機能1つ、修正はパッチです。</p>
   </section>
   <section class="section">
     <div class="timeline">
+    <div class="tl-item"><p class="tl-date">2026-12-26</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v2.0.0">v2.0.0</a></strong></p>
+    <ul class="limits"><li>コマンド名を変更しました。<code>nexa</code>は<code>ilico</code>になりました（<code>ilico new</code>、<code>ilico run</code>、<code>ilico add</code>など）。<code>nexa</code>の別名はありません。</li><li>プロジェクトファイル名を変更しました。<code>nexa.toml</code> &rarr; <code>ilico.toml</code>、<code>nexa.lock</code> &rarr; <code>ilico.lock</code>。ファイル名を変更してください。旧名は読まれません。</li><li>リリースアーカイブ名は<code>ilico-2.0.0-&lt;target&gt;.*</code>になりました。</li><li>言語名はNEXAのまま、ソースは<code>.nexa</code>のまま、このサイトとGitHub組織の名前も変わりません。</li></ul></div>
+    <div class="tl-item"><p class="tl-date">2026-12-26</p>
+    <p><strong><a href="https://github.com/NEXA-New-Language/.github/releases/tag/ecosystem-v2.0.0">ecosystem-v2.0.0</a></strong></p>
+    <ul class="limits"><li>5ターゲット向けコンパイラ（<code>ilico</code>）とNEXA Studio、Ncode（Linux AppImage / deb / rpm）、チェックサム付き。</li></ul></div>
     <div class="tl-item"><p class="tl-date">2026-12-25</p>
     <p><strong><a href="https://github.com/NEXA-New-Language/nexa/releases/tag/v1.9.1">v1.9.1</a></strong></p>
     <ul class="limits"><li>Checkboxに自分のラベルを表示できるようになりました: <code>Checkbox("同意する", checked)</code>。引数1つの形はそのままです。</li></ul></div>
