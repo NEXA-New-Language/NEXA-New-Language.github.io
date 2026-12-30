@@ -1152,7 +1152,7 @@ var SAMPLES = {
   },
   fibonacci: {
     label: 'Fibonacci — recursion',
-    code: 'action fib(n) {\n    if n < 2 {\n        return n\n    }\n    return fib(n - 1) + fib(n - 2)\n}\n\nprint(fib(10))\nprint(fib(30))\n'
+    code: 'action fib(n) {\n    if n < 2 {\n        return n\n    }\n    return fib(n - 1) + fib(n - 2)\n}\n\nprint(fib(10))\nprint(fib(25))\n'
   },
   arrays: {
     label: 'Arrays — sum & bubble sort',
@@ -1164,7 +1164,7 @@ var SAMPLES = {
   },
   combined: {
     label: 'Combined — overloading & structs',
-    code: '// (vec.nexa is inlined below — the playground does not support import.)\n// A tiny vector-math library. One action name, three overloads:\n// the parameter types are pinned by each body (each parameter is\n// pinned individually), so call sites resolve to the most specific match.\n\nstruct Point { x: Int, y: Int }\n\naction add(a, b) {\n    return Point { x: a.x + b.x, y: a.y + b.y }\n}\n\naction add(a, b) {\n    var x = a + 0\n    var y = b + 0\n    return x + y\n}\n\naction add(a, b) {\n    var x = a + 0.0\n    var y = b + 0.0\n    return x + y\n}\n\nprint(add(2, 3))\nprint(add(1.5, 2.5))\nvar p = add(Point { x: 1, y: 2 }, Point { x: 10, y: 20 })\nprint(p.x)\nprint(p.y)\n'
+    code: '// (vec.nexa is inlined below —\n// the playground has no import.)\n// A tiny vector-math library.\n// One action name, three overloads:\n// parameter types are pinned by\n// each body, so call sites resolve\n// to the most specific match.\n\nstruct Point { x: Int, y: Int }\n\naction add(a, b) {\n    return Point { x: a.x + b.x, y: a.y + b.y }\n}\n\naction add(a, b) {\n    var x = a + 0\n    var y = b + 0\n    return x + y\n}\n\naction add(a, b) {\n    var x = a + 0.0\n    var y = b + 0.0\n    return x + y\n}\n\nprint(add(2, 3))\nprint(add(1.5, 2.5))\nvar p = add(Point { x: 1, y: 2 }, Point { x: 10, y: 20 })\nprint(p.x)\nprint(p.y)\n'
   }
 };
 
@@ -1179,7 +1179,9 @@ if (typeof document !== 'undefined') {
     var runError = document.getElementById('run-error');
     var sampleSelect = document.getElementById('sample');
     var runBtn = document.getElementById('run');
+    var runBottomBtn = document.getElementById('run-bottom');
     var clearBtn = document.getElementById('clear');
+    var STORAGE_KEY = 'nexa-playground-code';
     if (!editor || !output || !runBtn) return;
 
     function showOutput(text, err) {
@@ -1193,16 +1195,23 @@ if (typeof document !== 'undefined') {
       }
     }
 
+    function saveCode() {
+      try { localStorage.setItem(STORAGE_KEY, editor.value); } catch (e) { /* storage unavailable */ }
+    }
+
     function loadSample(key) {
       var s = SAMPLES[key];
       if (!s) return;
       editor.value = s.code;
+      saveCode();
       showOutput('', null);
     }
 
     function run() {
+      saveCode();
       showOutput('Running…', null);
       runBtn.disabled = true;
+      if (runBottomBtn) runBottomBtn.disabled = true;
       // Let the browser paint "Running…" before the (possibly slow) run.
       setTimeout(function () {
         var res;
@@ -1213,6 +1222,7 @@ if (typeof document !== 'undefined') {
         }
         showOutput(res.output, res.error);
         runBtn.disabled = false;
+        if (runBottomBtn) runBottomBtn.disabled = false;
       }, 30);
     }
 
@@ -1220,12 +1230,20 @@ if (typeof document !== 'undefined') {
       sampleSelect.addEventListener('change', function () { loadSample(sampleSelect.value); });
     }
     runBtn.addEventListener('click', run);
+    if (runBottomBtn) runBottomBtn.addEventListener('click', run);
+    editor.addEventListener('input', saveCode);
     if (clearBtn) clearBtn.addEventListener('click', function () { showOutput('', null); });
     editor.addEventListener('keydown', function (ev) {
       if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') { ev.preventDefault(); run(); }
     });
 
-    loadSample(sampleSelect && sampleSelect.value ? sampleSelect.value : 'hello');
+    var saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) { /* storage unavailable */ }
+    if (saved) {
+      editor.value = saved;
+    } else {
+      loadSample(sampleSelect && sampleSelect.value ? sampleSelect.value : 'hello');
+    }
   });
 }
 

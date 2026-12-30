@@ -46,7 +46,8 @@
   .top {
     display: flex;
     align-items: center;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 8px 16px;
     padding: 12px 24px;
     border-bottom: 1px solid var(--border);
     background: var(--bg);
@@ -62,6 +63,7 @@
   .brand-logo { height: 28px; width: 28px; }
   .top-title { color: var(--muted); font-size: 15px; }
   .back { margin-left: auto; font-size: 14px; }
+  .nav-extra { margin-left: 0; }
 
   /* --- Main --- */
   main { max-width: 960px; margin: 0 auto; padding: 32px 24px 48px; }
@@ -91,27 +93,31 @@
   .controls label { font-size: 14px; color: var(--muted); }
   select {
     margin-left: 6px;
-    padding: 8px 10px;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 10px 12px;
     border: 1px solid var(--border);
     border-radius: 8px;
     background: var(--bg);
     color: var(--text);
-    font-size: 14px;
+    font-size: 16px;
   }
   .btn-run {
-    padding: 9px 22px;
+    min-height: 44px;
+    padding: 10px 24px;
     border: none;
     border-radius: 8px;
     background: var(--accent);
     color: #ffffff;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
     cursor: pointer;
   }
   .btn-run:hover { background: #005fd6; }
   .btn-run:disabled { opacity: 0.6; cursor: default; }
   .btn-ghost {
-    padding: 9px 16px;
+    min-height: 44px;
+    padding: 10px 16px;
     border: 1px solid var(--border);
     border-radius: 8px;
     background: var(--bg);
@@ -121,6 +127,13 @@
   }
   .btn-ghost:hover { border-color: var(--accent); }
   .hint { font-size: 13px; color: var(--muted); }
+  .run-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .run-bar .btn-run { flex: 1 1 auto; }
 
   /* --- Editor --- */
   #editor {
@@ -133,7 +146,7 @@
     background: var(--surface);
     color: var(--text);
     font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    font-size: 14.5px;
+    font-size: 16px;
     line-height: 1.7;
     tab-size: 4;
     resize: vertical;
@@ -149,7 +162,7 @@
     background: var(--code-bg);
     color: var(--code-text);
     font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    font-size: 14.5px;
+    font-size: 16px;
     line-height: 1.7;
     white-space: pre-wrap;
     overflow-x: auto;
@@ -187,6 +200,14 @@
   @media (max-width: 640px) {
     h1 { font-size: 24px; }
     main { padding: 24px 16px 36px; }
+    .top { padding: 10px 16px; gap: 6px 12px; }
+    .nav-extra { display: none; }
+    .hint { display: none; }
+    .controls label { flex: 1 1 100%; }
+    .controls select { display: block; width: 100%; margin: 6px 0 0; }
+    .controls .btn-run, .controls .btn-ghost { flex: 1 1 auto; }
+    #editor { min-height: 300px; padding: 14px; }
+    #output { padding: 14px; }
   }
 </style>
 </head>
@@ -195,10 +216,10 @@
   <a class="brand" href="index.html"><img src="nexa-mark.svg" alt="" class="brand-logo">NEXA</a>
   <span class="top-title">Playground</span>
   <a class="back" href="index.html">&larr; Back to NEXA</a>
-  <a class="back" href="tour.html">Tour</a>
-  <a class="back" href="examples.html">Examples</a>
-  <a class="back" href="install.html">Install</a>
-  <a class="back" href="ja.html">日本語</a>
+  <a class="back nav-extra" href="tour.html">Tour</a>
+  <a class="back nav-extra" href="examples.html">Examples</a>
+  <a class="back nav-extra" href="install.html">Install</a>
+  <a class="back nav-extra" href="ja.html">日本語</a>
 </header>
 
 <main>
@@ -223,7 +244,11 @@
     <span class="hint">Ctrl+Enter also runs.</span>
   </div>
 
-  <textarea id="editor" spellcheck="false" wrap="off" aria-label="NEXA code"></textarea>
+  <textarea id="editor" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-label="NEXA code"></textarea>
+
+  <div class="run-bar">
+    <button id="run-bottom" class="btn-run">Run</button>
+  </div>
 
   <h2>Output</h2>
   <pre id="output" aria-live="polite"></pre>
@@ -231,7 +256,7 @@
 
   <p class="footnote">This playground runs a small JavaScript interpreter for a subset of
     NEXA &mdash; it is a demo, not the real compiler, so it is slower
-    (Fibonacci takes a few seconds) and it does not support <code>import</code>,
+    (the Fibonacci sample is kept small so phones stay responsive) and it does not support <code>import</code>,
     UI programs (<code>app {...}</code>), <code>for</code> / <code>break</code> /
     <code>continue</code>, enums and <code>match</code>, or the v1.8 foundation
     builtins (<code>substring</code>, <code>char_at</code>, <code>to_string</code>,
